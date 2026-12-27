@@ -1,0 +1,48 @@
+% Compact A4 resume. Dated entries reserve only the width of the date.
+\geometry{left=19mm,right=19mm,top=16mm,bottom=17mm}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\linespread{1.10}\selectfont
+\hypersetup{urlcolor=chaptercolor}
+
+\newcommand{\cvheader}[3]{%
+  \begin{minipage}[b]{.59\linewidth}
+    \raggedright
+    {\fontsize{25}{28}\selectfont\bfseries\color{rptext}#1\par}
+    \vspace{4pt}
+    {\color{chaptercolor}#2\par}
+  \end{minipage}\hfill
+  \begin{minipage}[b]{.39\linewidth}
+    \raggedleft\small\color{rpsubtle}#3
+  \end{minipage}\par
+  \vspace{7pt}{\color{coveraccent}\hrule height 1pt}
+}
+
+\newcommand{\cvsection}[1]{%
+  \par\addvspace{13pt}
+  {\fontsize{13}{15}\selectfont\bfseries\color{chaptercolor}#1\hspace{.7em}%
+    {\color{rulecolor}\leaders\hrule height .39em depth -.35em\hfill}\par}%
+  \nopagebreak
+}
+
+\newsavebox{\cvdatebox}
+\NewDocumentCommand{\cventry}{m m o +m}{%
+  \par\addvspace{8pt}%
+  \sbox{\cvdatebox}{\small\color{coveriris}#1}%
+  \parbox[t]{\dimexpr\linewidth-\wd\cvdatebox-1em\relax}{%
+    \raggedright\textbf{#2}%
+    \IfValueT{#3}{\hspace{.85em}{\small\color{rpsubtle}#3}}%
+  }\hfill\usebox{\cvdatebox}\hspace*{0pt}\par % Keep microtype from hanging the last digit.
+  \nopagebreak\vspace{1pt}%
+  {\fontsize{10.5}{15}\selectfont #4\par}%
+}
+
+\newcommand{\cvdetail}[2]{%
+  \par\addvspace{4pt}%
+  {\fontsize{10.5}{15}\selectfont
+    \settowidth{\hangindent}{\textbf{#1}\hspace{.8em}}%
+    \ifdim\hangindent<6.5em \hangindent=6.5em\fi
+    % The zero skip keeps xeCJK from shifting descriptions that start in Latin.
+    \makebox[\hangindent][l]{\textbf{#1}}\hspace{0pt}#2\par}%
+}

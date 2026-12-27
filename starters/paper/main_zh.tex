@@ -1,6 +1,7 @@
 \documentclass[UTF8,11pt,a4paper]{ctexart}
 % 取消下一行的注释，启用夜间模式。
 % \def\RosePineNight{}
+\ifdefined\RosePineDouble\usepackage{multicol}\setlength{\columnsep}{7mm}\fi
 \input{preamble_zh}
 
 \renewcommand{\PaperTitle}{++PROJECT-TITLE-ZH++}
@@ -16,7 +17,9 @@
 \begin{document}
 \maketitlepage
 \input{inputs_zh/00-frontmatter}
+\ifdefined\RosePineDouble\begin{multicols}{2}\fi
 \input{inputs_zh/10-sections}
 \input{inputs_zh/20-appendices}
 \input{inputs_zh/30-backmatter}
+\ifdefined\RosePineDouble\end{multicols}\fi
 \end{document}

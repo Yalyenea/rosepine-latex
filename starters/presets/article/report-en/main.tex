@@ -1,0 +1,31 @@
+\documentclass[11pt,a4paper]{article}
+% \def\RosePineNight{}
+\input{rosepine/fonts-en.tex}
+\input{rosepine/theme.tex}
+\input{rosepine/theme-article.tex}
+\input{rosepine/theme-report.tex}
+
+\begin{document}
+\reportheader{TECHNICAL REPORT   /   TYPESETTING     TR–01}{++PROJECT-TITLE++}{Measuring build time \quad$\cdot$\quad Publishing lab \hfill ++YEAR++-++MONTH++-++DAY++}
+
+\reportmetric{4.8 s}{Clean build}\hfill
+\reportmetric{1.2 s}{Text edit}\hfill
+\reportmetric{75\%}{Time saved}
+
+\section{Question}
+How long does it take to rebuild a 24-page document with six vector figures? This example compares the time spent waiting after three different kinds of edits.
+
+\section{Method}
+Keep the compiler, fonts and input files fixed. Change one variable at a time. Run each case five times and report the median time from launch to the final PDF, including the table of contents and cross-references.
+
+\section{Results}
+\reportbar{Clean build}{1}{4.8 s}
+\reportbar{New figure}{.625}{3.0 s}
+\reportbar[coveraccent]{Text edit}{.25}{1.2 s}
+{\small\color{rpsubtle}Figure 1. Median build time. The scale starts at zero and ends at 4.8 seconds.\par}
+
+Editing one line of text reduced build time from 4.8 to 1.2 seconds. Replacing a figure took 3.0 seconds, midway between the other two cases.
+
+\section{Recommendation and limits}
+Keep the cache during editing and perform a clean build before release. These figures illustrate the layout. Record the hardware, compiler version and cache state before comparing measurements from different machines.
+\end{document}

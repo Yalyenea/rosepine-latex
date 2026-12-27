@@ -21,16 +21,17 @@
 }
 
 #let deck(rp, title: "", subtitle: none, author: "", date: auto,
-          graphic: auto, handout: false, outline: true, ..frames) = {
+          graphic: auto, outline: true, ..frames) = {
   set document(title: title, author: author)
   set text(font: rp.font, size: 11pt, lang: rp.lang, fill: rp.ink)
   set par(leading: .5em)
   show link: set text(fill: rp.love)
+  let format = sys.inputs.at("format", default: "slide")
   let width = 160mm
   let height = 90mm
   let canvas = block.with(
     width: width, height: height, fill: rp.page,
-    stroke: if handout { .6pt + rp.rule }, inset: (x: 11.5mm, top: 5mm, bottom: 3mm),
+    stroke: if format != "slide" { .6pt + rp.rule }, inset: (x: 11.5mm, top: 5mm, bottom: 3mm),
     spacing: 0pt, breakable: false,
   )
   let cover = canvas(align(horizon, grid(
@@ -82,7 +83,18 @@
     )))
   }
 
-  if handout {
+  if format == "notes" {
+    set page("a4", margin: (x: 10mm, y: 4.5mm), fill: rp.page)
+    let lines = stack(dir: ttb, spacing: 8mm,
+      ..(line(length: 100%, stroke: .4pt + rp.rule),) * 7)
+    for group in slides.chunks(4) {
+      grid(columns: (99mm, 1fr), column-gutter: 9mm, rows: (72mm,) * 4,
+        align: left + horizon,
+        ..group.map(slide => (scale(99mm / width * 100%, reflow: true, slide), lines)).flatten(),
+      )
+      pagebreak(weak: true)
+    }
+  } else if format == "handout" {
     set page("a4", flipped: true, margin: 0pt, fill: rp.page)
     let cell = slide => align(center + horizon, scale(86.5%, reflow: true, slide))
     for group in slides.chunks(4) {

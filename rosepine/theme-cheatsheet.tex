@@ -1,0 +1,38 @@
+% Landscape reference sheet. Change the column count with just build 2, 3 or 4.
+\geometry{a4paper,landscape,margin=12mm}
+\usepackage{multicol}
+\providecommand{\RosePineColumns}{3}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\setlength{\columnsep}{6mm}
+\setlength{\multicolsep}{0pt}
+\linespread{1.1}\selectfont
+\newlength{\sheetheight}
+\setlength{\sheetheight}{\ifcase\RosePineColumns\or\or 26mm\or 39mm\or 52mm\fi}
+\newcounter{sheetentry}
+
+\newenvironment{cheatsheet}[2]{%
+  {\color{coveraccent}\rule{\linewidth}{1.2pt}\par}
+  \vspace{3mm}
+  {\LARGE\bfseries\color{rptext}#1\hfill{\small\mdseries\color{coveriris}#2}\par}
+  \vspace{6mm}
+  \begin{multicols}{\RosePineColumns}\raggedcolumns
+}{\end{multicols}}
+
+\newcommand{\sheetentry}[3]{%
+  \stepcounter{sheetentry}%
+  \par\nointerlineskip
+  \begin{minipage}[t][\sheetheight][t]{\linewidth}
+    {\bfseries\color{chaptercolor}%
+      \textcolor{linkcolor}{\ifnum\value{sheetentry}<10 0\fi\arabic{sheetentry}}%
+      \hspace{.65em}#1\par}
+    \vspace{1mm}{\color{rulecolor}\hrule height .5pt}
+    \vfill
+    \centerline{\ifnum\RosePineColumns>2\large\fi$\displaystyle #2$}
+    \vspace{1.8mm}
+    {\centering\small\color{rpsubtle}#3\par}
+    \vfill
+    \vspace{3mm}
+  \end{minipage}\par
+}

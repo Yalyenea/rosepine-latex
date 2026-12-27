@@ -2,6 +2,7 @@
 
 #let poster(rp, title: "", author: "", affiliation: "", takeaway: none,
             landscape: true, ..columns) = {
+  let landscape = sys.inputs.at("format", default: if landscape { "landscape" } else { "portrait" }) == "landscape"
   set document(title: title, author: author)
   set page("a0", flipped: landscape, margin: 28mm, fill: rp.page)
   set text(font: rp.font, size: if landscape { 42pt } else { 36pt }, fill: rp.ink, lang: rp.lang)

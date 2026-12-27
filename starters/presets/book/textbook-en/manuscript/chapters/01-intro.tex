@@ -1,0 +1,24 @@
+\chapter{Counting paths}
+\begin{formulabox}
+  \textbf{Learning goals}\quad Represent a path as a sequence and count the possible sequences using binomial coefficients.
+\end{formulabox}
+
+\section{From a path to a sequence}
+Each shortest path across a rectangular grid consists of right and upward steps. If the destination is three blocks east and two north, every shortest path contains five steps.
+
+\section{Choosing positions}
+Choose which two of the five steps go north. All remaining steps must go east. The choice determines a unique path.
+\[
+  \binom{5}{2} = \frac{5!}{2!\,3!} = 10.
+\]
+
+\begin{resultbox}
+  \textbf{Worked example}\quad To move four blocks east and three north, choose three of seven positions. There are 35 possible paths.
+\end{resultbox}
+
+\section{Exercises}
+\begin{enumerate}
+  \item How many shortest paths cross a square grid two blocks on each side?
+  \item For the same square, how many paths pass through the center?
+\end{enumerate}
+{\small\color{rpsubtle}Hint. Split the path at the center and multiply the two counts.\par}

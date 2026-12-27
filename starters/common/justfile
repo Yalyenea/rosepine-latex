@@ -1,0 +1,15 @@
+set shell := ["bash", "-lc"]
+
+default:
+  @just --list
+
+# Build ++KIND++. Run just formats for all variants.
+build variant="default" mode="auto":
+  @bash build.sh ++KIND++ ++ENGINE++ ++LANG++ {{quote(variant)}} {{quote(mode)}}
+
+formats:
+  @bash build.sh ++KIND++ ++ENGINE++ ++LANG++ --list
+
+# Remove the compiler cache for this project.
+clean:
+  @rm -rf .tmp/rosepine manuscript/.tmp/rosepine
