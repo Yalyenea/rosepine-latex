@@ -4,10 +4,15 @@
 
 Write a book, typeset a paper or prepare a talk with [Rosé Pine](https://rosepinetheme.com). All eight starters support LaTeX and Typst in English and Chinese. Each generated project includes its own theme files and builds independently.
 
-| | Light | Night |
-|---|---|---|
-| Beamer | ![White title slide](docs/previews/slide-en-1.png) | ![Dark title slide](docs/previews/slide-en-night.png) |
-| Typst | ![Light math and callouts](docs/previews/typst-slide-en.png) | ![Dark math and callouts](docs/previews/typst-slide-en-night.png) |
+| Book | Thesis | Paper | Notes |
+|:---:|:---:|:---:|:---:|
+| <img src="docs/previews/book-en.png" width="190" alt="Book"> | <img src="docs/previews/thesis-en.png" width="190" alt="Thesis"> | <img src="docs/previews/paper-en.png" width="190" alt="Paper"> | <img src="docs/previews/notes-en.png" width="190" alt="Notes"> |
+| [LaTeX](docs/previews/book-en.png) · [Typst](docs/previews/typst-book-en.png) | [LaTeX](docs/previews/thesis-en.png) · [Typst](docs/previews/typst-thesis-en.png) | [LaTeX](docs/previews/paper-en.png) · [Typst](docs/previews/typst-paper-en.png) | [LaTeX](docs/previews/notes-en.png) · [Typst](docs/previews/typst-notes-en.png) |
+
+| Exer&shy;cises | Slides | Hand&shy;out | Poster |
+|:---:|:---:|:---:|:---:|
+| <img src="docs/previews/exercises-en.png" width="190" alt="Exercises"> | <img src="docs/previews/slide-en-1.png" width="190" alt="Slides"> | <img src="docs/previews/handout-en.png" width="190" alt="Handout"> | <img src="docs/previews/poster-en.png" width="190" alt="Poster"> |
+| [LaTeX](docs/previews/exercises-en.png) · [Typst](docs/previews/typst-exercises-en.png) | [LaTeX](docs/previews/slide-en-1.png) · [Typst](docs/previews/typst-slide-en.png) | [LaTeX](docs/previews/handout-en.png) · [Typst](docs/previews/typst-handout-en.png) | [LaTeX](docs/previews/poster-en.png) · [Typst](docs/previews/typst-poster-en.png) |
 
 ## Quick start
 
@@ -68,6 +73,10 @@ Run `just KIND DEST [LANG]` for LaTeX or `just typst KIND DEST [LANG]` for Typst
 
 Slides and body pages default to white. Books and theses keep a warm Dawn cover in light mode. Run `just build` after editing.
 
+| Beamer Light | Beamer Night | Typst Light | Typst Night |
+|:---:|:---:|:---:|:---:|
+| <img src="docs/previews/slide-en-1.png" width="190" alt="Beamer Light"> | <img src="docs/previews/slide-en-night.png" width="190" alt="Beamer Night"> | <img src="docs/previews/typst-slide-en.png" width="190" alt="Typst Light"> | <img src="docs/previews/typst-slide-en-night.png" width="190" alt="Typst Night"> |
+
 | Setting | LaTeX | Typst |
 |---|---|---|
 | Night mode | Uncomment `\def\RosePineNight{}` before the preamble in the entry file. | Change `night: false` to `night: true` in `style(...)`. |
@@ -79,22 +88,6 @@ Slides and body pages default to white. Books and theses keep a warm Dawn cover 
 Edit shared styles in `rosepine/` and starter content in `starters/`. The generator, `scripts/scaffold.sh`, copies the theme when you create a project. Existing projects stay independent. Compare their `rosepine/` files before upgrading to preserve your customizations.
 
 - Run `just` to list commands. `just test` checks all 34 scaffold combinations without compiling PDFs.
-- `just previews` builds the LaTeX gallery in `docs/previews/` using Poppler’s `pdftoppm`. `just previews typst` renders the Typst slides shown above.
-
-<details>
-<summary>Browse all eight LaTeX starters in English and Chinese</summary>
-
-| | English | Chinese |
-|---|:---:|:---:|
-| Book | <img src="docs/previews/book-en.png" width="260" alt="English book"> | <img src="docs/previews/book-zh.png" width="260" alt="Chinese book"> |
-| Thesis | <img src="docs/previews/thesis-en.png" width="260" alt="English thesis"> | <img src="docs/previews/thesis-zh.png" width="260" alt="Chinese thesis"> |
-| Paper | <img src="docs/previews/paper-en.png" width="260" alt="English paper"> | <img src="docs/previews/paper-zh.png" width="260" alt="Chinese paper"> |
-| Slides | <img src="docs/previews/slide-en-1.png" width="260" alt="English slide"> | <img src="docs/previews/slide-zh-1.png" width="260" alt="Chinese slide"> |
-| Notes | <img src="docs/previews/notes-en.png" width="260" alt="English notes"> | <img src="docs/previews/notes-zh.png" width="260" alt="Chinese notes"> |
-| Handout | <img src="docs/previews/handout-en.png" width="260" alt="English handout"> | <img src="docs/previews/handout-zh.png" width="260" alt="Chinese handout"> |
-| Exercises | <img src="docs/previews/exercises-en.png" width="260" alt="English exercises"> | <img src="docs/previews/exercises-zh.png" width="260" alt="Chinese exercises"> |
-| Poster | <img src="docs/previews/poster-en.png" width="260" alt="English poster"> | <img src="docs/previews/poster-zh.png" width="260" alt="Chinese poster"> |
-
-</details>
+- `just previews` builds the LaTeX gallery in `docs/previews/` using Poppler’s `pdftoppm`. `just previews typst` renders all eight Typst starters.
 
 [MIT](LICENSE) · [Rosé Pine](https://rosepinetheme.com)

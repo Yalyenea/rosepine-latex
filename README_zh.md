@@ -4,10 +4,15 @@
 
 用 [Rosé Pine](https://rosepinetheme.com) 配色写书、排论文或做演示。八类模板均支持 LaTeX 和 Typst，提供中英文示例。生成的项目自带主题，离开这个仓库也能编译。
 
-| | 日间 | 夜间 |
-|---|---|---|
-| Beamer | ![白底封面](docs/previews/slide-zh-1.png) | ![深色封面](docs/previews/slide-zh-night.png) |
-| Typst | ![日间公式和提示框](docs/previews/typst-slide-zh.png) | ![夜间公式和提示框](docs/previews/typst-slide-zh-night.png) |
+| 书籍 | 学位论文 | 论文 | 课程笔记 |
+|:---:|:---:|:---:|:---:|
+| <img src="docs/previews/book-zh.png" width="190" alt="书籍"> | <img src="docs/previews/thesis-zh.png" width="190" alt="学位论文"> | <img src="docs/previews/paper-zh.png" width="190" alt="论文"> | <img src="docs/previews/notes-zh.png" width="190" alt="课程笔记"> |
+| [LaTeX](docs/previews/book-zh.png) · [Typst](docs/previews/typst-book-zh.png) | [LaTeX](docs/previews/thesis-zh.png) · [Typst](docs/previews/typst-thesis-zh.png) | [LaTeX](docs/previews/paper-zh.png) · [Typst](docs/previews/typst-paper-zh.png) | [LaTeX](docs/previews/notes-zh.png) · [Typst](docs/previews/typst-notes-zh.png) |
+
+| 习题 | 幻灯片 | 四合一讲义 | 海报 |
+|:---:|:---:|:---:|:---:|
+| <img src="docs/previews/exercises-zh.png" width="190" alt="习题"> | <img src="docs/previews/slide-zh-1.png" width="190" alt="幻灯片"> | <img src="docs/previews/handout-zh.png" width="190" alt="四合一讲义"> | <img src="docs/previews/poster-zh.png" width="190" alt="海报"> |
+| [LaTeX](docs/previews/exercises-zh.png) · [Typst](docs/previews/typst-exercises-zh.png) | [LaTeX](docs/previews/slide-zh-1.png) · [Typst](docs/previews/typst-slide-zh.png) | [LaTeX](docs/previews/handout-zh.png) · [Typst](docs/previews/typst-handout-zh.png) | [LaTeX](docs/previews/poster-zh.png) · [Typst](docs/previews/typst-poster-zh.png) |
 
 ## 快速开始
 
@@ -68,6 +73,10 @@ just build
 
 默认幻灯片和正文使用白底，书籍和学位论文的日间封面保留暖色底。修改后运行 `just build`。
 
+| Beamer 日间 | Beamer 夜间 | Typst 日间 | Typst 夜间 |
+|:---:|:---:|:---:|:---:|
+| <img src="docs/previews/slide-zh-1.png" width="190" alt="Beamer 日间"> | <img src="docs/previews/slide-zh-night.png" width="190" alt="Beamer 夜间"> | <img src="docs/previews/typst-slide-zh.png" width="190" alt="Typst 日间"> | <img src="docs/previews/typst-slide-zh-night.png" width="190" alt="Typst 夜间"> |
+
 | 设置 | LaTeX | Typst |
 |---|---|---|
 | 夜间模式 | 在入口文件加载导言区之前，取消 `\def\RosePineNight{}` 这一行的注释 | 将 `style(...)` 中的 `night: false` 改为 `night: true` |
@@ -79,22 +88,6 @@ just build
 仓库的 `rosepine/` 存放共享主题，`starters/` 存放模板。`scripts/scaffold.sh` 在创建项目时复制对应的主题文件。已有项目不会自动更新，升级前请先比对项目中的 `rosepine/`，保留自己的修改。
 
 - `just` 列出命令。`just test` 检查 34 种项目生成组合，无需运行编译器。
-- `just previews` 编译 LaTeX 示例并更新 `docs/previews/`，需要 Poppler 的 `pdftoppm`。`just previews typst` 更新上方的 Typst 幻灯片预览。
-
-<details>
-<summary>查看八类 LaTeX 模板的中英文样张</summary>
-
-| | 中文 | 英文 |
-|---|:---:|:---:|
-| 书 | <img src="docs/previews/book-zh.png" width="260" alt="中文书"> | <img src="docs/previews/book-en.png" width="260" alt="英文书"> |
-| 学位论文 | <img src="docs/previews/thesis-zh.png" width="260" alt="中文学位论文"> | <img src="docs/previews/thesis-en.png" width="260" alt="英文学位论文"> |
-| 论文 | <img src="docs/previews/paper-zh.png" width="260" alt="中文论文"> | <img src="docs/previews/paper-en.png" width="260" alt="英文论文"> |
-| 幻灯 | <img src="docs/previews/slide-zh-1.png" width="260" alt="中文幻灯"> | <img src="docs/previews/slide-en-1.png" width="260" alt="英文幻灯"> |
-| 讲义 | <img src="docs/previews/notes-zh.png" width="260" alt="中文讲义"> | <img src="docs/previews/notes-en.png" width="260" alt="英文讲义"> |
-| 4 合 1 | <img src="docs/previews/handout-zh.png" width="260" alt="中文四合一讲义"> | <img src="docs/previews/handout-en.png" width="260" alt="英文四合一讲义"> |
-| 习题 | <img src="docs/previews/exercises-zh.png" width="260" alt="中文习题"> | <img src="docs/previews/exercises-en.png" width="260" alt="英文习题"> |
-| 海报 | <img src="docs/previews/poster-zh.png" width="260" alt="中文海报"> | <img src="docs/previews/poster-en.png" width="260" alt="英文海报"> |
-
-</details>
+- `just previews` 编译 LaTeX 示例并更新 `docs/previews/`，需要 Poppler 的 `pdftoppm`。`just previews typst` 生成八类 Typst 样张。
 
 [MIT](LICENSE) · [Rosé Pine](https://rosepinetheme.com)

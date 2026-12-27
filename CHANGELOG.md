@@ -2,6 +2,7 @@
 
 ## 2026-12-27
 
+- Moved all eight starter previews to the top of each README in a four-column gallery. Each format links to full-size LaTeX and Typst samples in the reader’s language.
 - Added standalone English and Chinese Typst projects for all eight formats with `just typst KIND DEST [LANG]`. The paper starter can build both languages together.
 - Switched Beamer to a white canvas and added night mode to every LaTeX and Typst starter. Four-up handouts now use landscape A4.
 - Updated slide layouts, title pages and math examples. Book and thesis covers wrap long titles, and Chinese chapters use localized labels.
