@@ -13,19 +13,34 @@
 #let problem(rp, points: none, body) = {
   let number = counter("problem")
   number.step()
+  [#metadata(if points == none { 0 } else { points }) <rp-points>]
   block(sticky: true, above: 1em, below: .5em)[
     #text(fill: rp.pine, weight: "bold")[
       #if rp.zh [题目] else [Problem] #context number.display()
     ]
-    #if points != none { text(fill: rp.love, size: .9em)[(#points)] }
+    #if points != none { text(fill: rp.love, size: .9em)[(#points #if rp.zh [分] else [points])] }
   ]
   body
 }
 
-#let solution(rp, body) = panel(rp)[
-  #text(fill: rp.pine, weight: "bold", if rp.zh [解] else [Solution])
-  #h(.35em)#body
-]
+#let edition = sys.inputs.at("format", default: "student")
+
+#let solution(rp, lines: 3, body) = {
+  if edition in ("solutions", "teacher", "key") {
+    panel(rp)[
+      #text(fill: rp.pine, weight: "bold", if rp.zh [解] else [Solution])
+      #h(.35em)#body
+    ]
+  } else {
+    block(width: 100%, above: 9mm, stack(
+      dir: ttb, spacing: 8mm, ..(line(length: 100%, stroke: .4pt + rp.rule),) * lines,
+    ))
+  }
+}
+
+#let teacher-note(rp, body) = {
+  if edition == "teacher" { block(text(fill: rp.love, size: .92em, body)) }
+}
 
 #let body-style(rp, title, long: false, body) = {
   set page(
@@ -96,7 +111,10 @@
     text(fill: rp.pine, weight: "bold", if rp.zh [关键词　] else [Keywords ])
     keywords
   }
-  body
+  if sys.inputs.at("format", default: "single") == "double" {
+    set table(inset: (x: .45em, y: .45em))
+    columns(2, gutter: 7mm, body)
+  } else { body }
 }
 
 #let ornament(color) = grid(

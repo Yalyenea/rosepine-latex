@@ -16,6 +16,8 @@ Let $a_k = a_1 + (k-1)d$. Add the sequence to its reverse. Each pair sums to $a_
   $ S_n = sum_(k=1)^n a_k = (n(a_1+a_n))/2 $ <sum>
 ]
 
+// Break this short example before the results. Remove for continuous flow.
+#if sys.inputs.at("format", default: "single") == "double" { colbreak() }
 = Results
 For $a_k = k$, @sum gives the values in @results. When $n$ is odd, the middle term pairs with itself.
 

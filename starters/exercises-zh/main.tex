@@ -15,6 +15,13 @@
 }
 
 \begin{document}
-\makeexerciseheader
+\ifdefined\RosePineExam
+\examheader{数学基础\quad A 卷}{\insertexercisetitle}{45 分钟}
+  {请写出推导过程，答案写在对应题目下方。}
+  {姓名 \rule{45mm}{.4pt}\quad 学号 \rule{45mm}{.4pt}\quad 班级 \rule{32mm}{.4pt}}
+\scoretable{题号}{总分}{满分}{得分}
+\else
+  \makeexerciseheader
+\fi
 \input{problems/01.tex}
 \end{document}

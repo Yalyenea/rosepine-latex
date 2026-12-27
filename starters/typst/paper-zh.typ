@@ -16,6 +16,8 @@
   $ S_n = sum_(k=1)^n a_k = (n(a_1+a_n))/2 $ <sum>
 ]
 
+// 短示例在结果一节换栏。正文较长时可删除下一行。
+#if sys.inputs.at("format", default: "single") == "double" { colbreak() }
 = 结果
 取 $a_k = k$，由 @sum 得到 @results 中的结果。若 $n$ 是奇数，中间项与自身配对。
 

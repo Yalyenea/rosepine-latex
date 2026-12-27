@@ -1,0 +1,49 @@
+% A4 test paper. Keep the identity strip outside the marking area.
+\geometry{left=34mm,right=19mm,top=20mm,bottom=23mm}
+\setlength{\parindent}{0pt}
+\newcommand{\examheader}[5]{%
+  \thispagestyle{rpfirst}
+  \begin{tikzpicture}[remember picture, overlay]
+    \draw[dashed,rpsubtle] ([xshift=24mm,yshift=-12mm]current page.north west)
+      -- ([xshift=24mm,yshift=12mm]current page.south west);
+    \node[rotate=90,text=rpsubtle] at ([xshift=14mm]current page.west)
+      {#5};
+  \end{tikzpicture}%
+  {\small\bfseries\color{chaptercolor}#1\hfill #3\par}
+  \vspace{.6em}
+  {\LARGE\bfseries\color{rptext}#2\par}
+  {\color{coveraccent}\rule{\linewidth}{1.3pt}\par}
+  \vspace{.4em}
+  {\color{rpsubtle}#4\par}
+  \vspace{.35em}
+}
+
+% The first page uses marks recorded from the same problems on the last run.
+\newcounter{examquestions}
+\newcounter{exampoints}
+\newcommand{\examnumberrow}{}
+\newcommand{\exammarksrow}{}
+\newcommand{\examblankrow}{}
+\makeatletter
+\newcommand{\recordexammark}[2]{%
+  \stepcounter{examquestions}%
+  \addtocounter{exampoints}{#2}%
+  \g@addto@macro\examnumberrow{& #1}%
+  \g@addto@macro\exammarksrow{& #2}%
+  \g@addto@macro\examblankrow{&}%
+}
+\newcommand{\saveexammark}[1]{%
+  \protected@write\@auxout{}{\string\recordexammark{\theproblem}{#1}}%
+}
+\makeatother
+\newcommand{\scoretable}[4]{%
+  \ifnum\value{examquestions}>0
+    \begingroup\arrayrulecolor{rulecolor}\renewcommand{\arraystretch}{1.6}
+    \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}l*{\value{examquestions}}{c}c@{}}
+      \toprule
+      #1 \examnumberrow & #2 \\ \midrule
+      #3 \exammarksrow & \arabic{exampoints} \\
+      #4 \examblankrow & \\ \bottomrule
+    \end{tabular*}\par\endgroup
+  \fi
+}

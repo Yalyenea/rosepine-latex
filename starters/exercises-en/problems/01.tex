@@ -1,18 +1,23 @@
-\begin{problem}[10 points]
-  Find the sum of the integers from $1$ to $100$. Show how you paired the terms.
+\begin{problem}[20]
+  Roll two fair six-sided dice. What is the probability that their sum is seven?
 \end{problem}
-
-\begin{solution}
-  Pair the first and last terms and continue inward. The $50$ pairs each sum to $101$, giving $50\times101=5050$.
+\begin{solution}[3]
+  Six of the 36 equally likely outcomes sum to seven. The probability is $1/6$.
 \end{solution}
+\teachernote{Marking guide: Count the two dice in order.}
 
-\begin{problem}[15 points]
-  A theater has $12$ seats in the first row and two more in each successive row. How many seats are in the first ten rows?
+\begin{problem}[30]
+  A bag contains three red balls and two blue balls. Draw two at random without replacement. Find the probability that they match.
 \end{problem}
-
-\begin{solution}
-  The tenth row has $12+9\times2=30$ seats. The sum formula gives
-  \[
-    S_{10}=\frac{10(12+30)}{2}=210.
-  \]
+\begin{solution}[4]
+  Of ten possible pairs, three are red pairs and one is a blue pair. The probability of a match is $4/10=2/5$.
 \end{solution}
+\teachernote{Marking guide: Award credit for both possible colors.}
+
+\begin{problem}[50]
+  Use the same experiment. Given that at least one ball is red, find the conditional probability that both are red. Justify your answer.
+\end{problem}
+\begin{solution}[5]
+  Excluding the blue pair leaves nine equally likely pairs. Three are red pairs, so the conditional probability is $3/9=1/3$.
+\end{solution}
+\teachernote{Marking guide: Check that the denominator is nine.}

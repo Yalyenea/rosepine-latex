@@ -2,7 +2,7 @@
 
 #let rp = style(lang: "zh", night: false)
 #deck(
-  rp, handout: ++HANDOUT++,
+  rp,
   title: "++PROJECT-TITLE-ZH++", subtitle: "++PROJECT-SUBTITLE-ZH++",
   author: "++PROJECT-AUTHORS++",
 

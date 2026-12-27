@@ -1,0 +1,31 @@
+\documentclass[UTF8,11pt,a4paper]{ctexart}
+% \def\RosePineNight{}
+\input{rosepine/fonts-zh.tex}
+\input{rosepine/theme.tex}
+\input{rosepine/theme-article.tex}
+\input{rosepine/theme-report.tex}
+
+\begin{document}
+\reportheader{技术报告　/　排版工程　　TR–01}{++PROJECT-TITLE-ZH++}{编译时间对照实验 \quad$\cdot$\quad 图文排版组 \hfill ++YEAR++-++MONTH++-++DAY++}
+
+\reportmetric{4.8 s}{首次构建}\hfill
+\reportmetric{1.2 s}{再次构建}\hfill
+\reportmetric{75\%}{耗时降幅}
+
+\section{实验问题}
+编辑一份包含 24 页正文和 6 张矢量图的文稿时，哪些文件需要重新编译？我们用一组示例数据比较三种改动对等待时间的影响。
+
+\section{实验设计}
+固定编译器、字体和输入文件。每次只改变一个条件，每组重复五次，按中位数记录从启动到写出 PDF 的时间。计时包含生成目录和更新交叉引用。
+
+\section{结果}
+\reportbar{完整构建}{1}{4.8 s}
+\reportbar{更换插图}{.625}{3.0 s}
+\reportbar[coveraccent]{修改文字}{.25}{1.2 s}
+{\small\color{rpsubtle}图 1　各场景的构建时间。横轴从零开始，最长条为 4.8 秒。\par}
+
+修改一行文字后，构建时间从 4.8 秒降至 1.2 秒。替换插图耗时 3.0 秒，处于两者之间。
+
+\section{建议与限制}
+写作时保留编译缓存，交付前再运行一次完整构建。以上数字仅用于示范报告版式。复现实验时，应记录机器配置、编译器版本与缓存状态。
+\end{document}

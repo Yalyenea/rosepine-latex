@@ -1,6 +1,7 @@
 \documentclass[11pt,a4paper]{article}
 % Uncomment the next line for night mode.
 % \def\RosePineNight{}
+\ifdefined\RosePineDouble\usepackage{multicol}\setlength{\columnsep}{7mm}\fi
 \input{preamble}
 
 \renewcommand{\PaperTitle}{++PROJECT-TITLE++}
@@ -16,7 +17,9 @@
 \begin{document}
 \maketitlepage
 \input{inputs/00-frontmatter}
+\ifdefined\RosePineDouble\begin{multicols}{2}\fi
 \input{inputs/10-sections}
 \input{inputs/20-appendices}
 \input{inputs/30-backmatter}
+\ifdefined\RosePineDouble\end{multicols}\fi
 \end{document}

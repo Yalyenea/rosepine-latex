@@ -27,6 +27,7 @@
 \newcommand{\insertexercisetitle}{Title}
 \newcommand{\insertexerciseauthor}{Author}
 
+\newcommand{\pointunit}{points}
 \newcommand{\points}[1]{\textcolor{linkcolor}{\small(#1)}}
 
 \newcounter{problem}
@@ -34,21 +35,33 @@
   \par\addvspace{0.9em}
   \refstepcounter{problem}%
   \noindent{\bfseries\color{chaptercolor}\problemname~\theproblem}%
-  \if\relax\detokenize{#1}\relax\else
-    \ \points{#1}%
+  \if\relax\detokenize{#1}\relax
+    \ifdefined\RosePineExam\saveexammark{0}\fi
+  \else
+    \ \points{#1~\pointunit}%
+    \ifdefined\RosePineExam\saveexammark{#1}\fi
   \fi
   \par\nopagebreak\vspace{0.35em}\noindent\ignorespaces
 }{\par\addvspace{0.5em}}
 
-\newenvironment{solution}{%
-  \par\addvspace{0.35em}
-  \noindent{\bfseries\color{coverpine}\solutionname}\par
-  \vspace{0.2em}
-  \begin{tcolorbox}[
-    enhanced, colback=boxbg, colframe=boxframe,
-    boxrule=0.55pt, arc=3pt, left=7pt, right=7pt, top=5pt, bottom=5pt
-  ]%
-}{\end{tcolorbox}\par}
+% Capture the answer before typesetting so student PDFs contain no solution text.
+\NewDocumentEnvironment{solution}{O{3}+b}{%
+  \ifdefined\RosePineSolutions
+    \begin{tcolorbox}[enhanced,colback=boxbg,colframe=boxframe,
+      boxrule=.55pt,arc=3pt,left=7pt,right=7pt,top=5pt,bottom=5pt]
+      {\bfseries\color{chaptercolor}\solutionname}\quad #2
+    \end{tcolorbox}
+  \else
+    \par\begingroup\offinterlineskip
+    \foreach \row in {1,...,#1}{\vskip8mm{\color{rulecolor}\hrule height .4pt}}
+    \endgroup\par
+  \fi
+}{}
+\newcommand{\teachernote}[1]{%
+  \ifdefined\RosePineTeacher
+    \par\noindent{\small\color{linkcolor}#1\par}
+  \fi
+}
 
 \newcommand{\problemname}{Problem}
 \newcommand{\solutionname}{Solution}

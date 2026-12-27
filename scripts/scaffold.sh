@@ -7,21 +7,17 @@ KIND="${1:-}"
 DEST_ARG="${2:-}"
 VARIANT="${3:-}"
 ENGINE="${4:-latex}"
+PRESET="${5:-}"
 
 usage() {
   cat <<'EOF'
-Usage:
-  scaffold.sh book      DEST [zh|en]          # default zh
-  scaffold.sh thesis    DEST [zh|en]          # default zh
-  scaffold.sh paper     DEST [bi|en|zh]       # default bi
-  scaffold.sh slide     DEST [zh|en]
-  scaffold.sh notes     DEST [zh|en]
-  scaffold.sh handout   DEST [zh|en]
-  scaffold.sh exercises DEST [zh|en]
-  scaffold.sh poster    DEST [zh|en]
-
-  scaffold.sh KIND DEST LANG typst          # same kinds and languages
-
+Usage: scaffold.sh KIND DEST [zh|en|bi] [latex|typst] [PRESET]
+  book       textbook, thesis
+  article    notes, report, essay
+  cv         job (default), academic
+  paper      bi (default), en or zh
+  slide, exercises, cheatsheet, poster
+Languages default to zh except for paper.
 DEST is the new project directory (absolute, or relative to $PWD).
 EOF
   exit 1
@@ -80,7 +76,7 @@ for path in dest.rglob("*"):
     for k, value in vals.items():
         if k not in text:
             continue
-        if path.suffix == ".typ" and k != "++HANDOUT++":
+        if path.suffix == ".typ":
             value = json.dumps(value, ensure_ascii=False)[1:-1]
         elif path.suffix == ".tex":
             escapes = {c: "\\" + c for c in "&%$#_{}"}
@@ -101,12 +97,26 @@ case "$KIND" in
     case "$VARIANT" in bi|en|zh) ;; *) echo "paper lang must be bi|en|zh"; exit 1 ;; esac
     SRC="$FACTORY/starters/paper"
     ;;
-  book|thesis|slide|notes|handout|exercises|poster)
+  book|slide|exercises|poster|article|cheatsheet|cv)
     VARIANT="${VARIANT:-zh}"
     case "$VARIANT" in zh|en) ;; *) echo "$KIND lang must be zh|en"; exit 1 ;; esac
     SRC="$FACTORY/starters/$KIND-$VARIANT"
     ;;
   *) usage ;;
+esac
+
+TYP="$FACTORY/starters/typst/$KIND-$VARIANT.typ"
+preset_root="$FACTORY/starters/presets/$KIND"
+overlay=""
+case "$KIND:$PRESET" in
+  *:|cv:job) ;;
+  book:thesis|article:notes|article:report|article:essay)
+    SRC="$preset_root/$PRESET-$VARIANT"
+    TYP="$SRC.typ" ;;
+  book:textbook|cv:academic)
+    overlay="$preset_root/$PRESET-$VARIANT"
+    TYP="$overlay.typ" ;;
+  *) echo "Unknown preset '$PRESET' for $KIND. Run just to see the available presets." >&2; exit 1 ;;
 esac
 
 TITLE="$BASE"
@@ -117,13 +127,16 @@ SUBTITLE_ZH="副标题"
 AFFIL=""
 COURSE=""
 DUE=""
-HANDOUT=false
 if [[ "$VARIANT" == zh && "$KIND" != paper ]]; then
   TITLE="Project Title"
   AUTHORS="作者"
 fi
 
-case "$KIND" in
+case "${PRESET:-$KIND}" in
+  textbook)
+    SUBTITLE="Student edition"
+    SUBTITLE_ZH="学生用书"
+    ;;
   thesis)
     if [[ "$VARIANT" == zh ]]; then AFFIL="学校 / 学院"; else AFFIL="University"; fi
     ;;
@@ -132,7 +145,7 @@ case "$KIND" in
     ;;
   notes|exercises)
     if [[ "$VARIANT" == zh ]]; then COURSE="课程"; else COURSE="Course"; fi
-    if [[ "$KIND" == notes ]]; then
+    if [[ "$PRESET" == notes ]]; then
       SUBTITLE="Lecture 1"
       SUBTITLE_ZH="第 1 讲"
     else
@@ -144,29 +157,22 @@ case "$KIND" in
   poster)
     if [[ "$VARIANT" == zh ]]; then COURSE="单位 / 会议"; else COURSE="Affiliation / venue"; fi
     ;;
-  handout)
-    SUBTITLE="Handout"
-    SUBTITLE_ZH="讲义"
-    HANDOUT=true
-    ;;
 esac
 
 [[ ! -e "$DEST" ]] || { echo "target exists: $DEST"; exit 1; }
 case "$ENGINE" in
   typst)
     SRC="$FACTORY/starters/typst"
-    TEMPLATE="$KIND"
-    if [[ "$KIND" == handout ]]; then TEMPLATE=slide; fi
+    [[ "$VARIANT" == bi || -f "$TYP" ]] || { echo "Missing $TYP" >&2; exit 1; }
     mkdir -p "$DEST/imgs"
-    cp "$SRC/justfile" "$DEST/"
     cp -R "$FACTORY/rosepine/typst" "$DEST/rosepine"
     if [[ "$VARIANT" == bi ]]; then
       cp "$SRC/paper-en.typ" "$DEST/main.typ"
       cp "$SRC/paper-zh.typ" "$DEST/main_zh.typ"
     else
-      cp "$SRC/$TEMPLATE-$VARIANT.typ" "$DEST/main.typ"
+      cp "$TYP" "$DEST/main.typ"
     fi
-    if [[ "$KIND" == paper || "$KIND" == thesis ]]; then
+    if [[ "$KIND" == paper || "$PRESET" == thesis ]]; then
       cp "$SRC/refs.bib" "$DEST/"
     fi
     ;;
@@ -174,9 +180,10 @@ case "$ENGINE" in
     [[ -d "$SRC" ]] || { echo "missing starter: $SRC"; exit 1; }
     mkdir -p "$(dirname "$DEST")"
     cp -R "$SRC" "$DEST"
+    if [[ -n "$overlay" ]]; then cp -R "$overlay/." "$DEST/"; fi
     theme="$DEST/rosepine"
     case "$KIND" in
-      book|thesis) theme="$DEST/manuscript/rosepine" ;;
+      book) theme="$DEST/manuscript/rosepine" ;;
       paper)
         if [[ "$VARIANT" == en ]]; then
           rm -f "$DEST/main_zh.tex" "$DEST/preamble_zh.tex"
@@ -193,8 +200,33 @@ case "$ENGINE" in
   *) usage ;;
 esac
 
+cp "$FACTORY"/starters/common/{justfile,build.sh} "$DEST/"
+if [[ "$ENGINE" == typst ]]; then
+  cat >> "$DEST/justfile" <<'JUST'
+
+watch entry="main":
+  mkdir -p build
+  typst watch {{quote(entry + ".typ")}} {{quote("build/" + entry + ".pdf")}}
+JUST
+fi
+if [[ "$KIND" == paper ]]; then
+  cat >> "$DEST/justfile" <<'JUST'
+
+build-en:
+  @just build en
+
+build-zh:
+  @just build zh
+
+cleanall: clean
+  rm -rf build
+JUST
+fi
+
 {
-  printf '%s=%s\n' "++HANDOUT++" "$HANDOUT"
+  printf '%s=%s\n' "++KIND++" "$KIND"
+  printf '%s=%s\n' "++ENGINE++" "$ENGINE"
+  printf '%s=%s\n' "++LANG++" "$VARIANT"
   printf '%s=%s\n' "++PROJECT-TITLE++" "$TITLE"
   printf '%s=%s\n' "++PROJECT-TITLE-ZH++" "$TITLE_ZH"
   printf '%s=%s\n' "++PROJECT-SUBTITLE++" "$SUBTITLE"

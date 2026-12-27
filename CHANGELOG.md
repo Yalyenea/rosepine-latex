@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-28
+
+- Organized the English and Chinese LaTeX and Typst starters into eight families. Added general articles, cheat sheets and CVs.
+- Choose a preset when creating a project. Books support `textbook` and `thesis`, articles support `notes`, `report` and `essay`, and CVs offer a job résumé by default or an `academic` CV.
+- Replaced the standalone handout starter with `just build handout` in slide projects. Use `just build notes` for A4 pages with writing space.
+- Added `just formats` and `just build all` to generated projects. Paper columns, exercise and exam editions, cheat sheet columns and poster orientation now share one source per project.
+- Added one-page job and academic CV examples with right-aligned dates and separate fields for organizations. Refreshed the bilingual galleries and expanded `just test` to 58 projects.
+
 ## 2026-12-27
 
 - Moved all eight starter previews to the top of each README in a four-column gallery. Each format links to full-size LaTeX and Typst samples in the reader’s language.

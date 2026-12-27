@@ -1,0 +1,24 @@
+\chapter{格点路径的计数}
+\begin{formulabox}
+  \textbf{学习目标}\quad 用步子组成的序列表示路径，利用组合数计算不同最短路径的数量。
+\end{formulabox}
+
+\section{把路径写成序列}
+在矩形方格中，从左下角走到右上角的最短路径只包含向右和向上两种步子。终点向右三格、向上两格时，每条最短路径都有五步。
+
+\section{选择位置}
+从五个位置中选出两个放置向上的步子，其余位置只能向右。每一种选法恰好对应一条最短路径。
+\[
+  \binom{5}{2} = \frac{5!}{2!\,3!} = 10.
+\]
+
+\begin{resultbox}
+  \textbf{例题}\quad 向右四格、向上三格时，需要从七个位置中选出三个向上的步子，共有 35 条最短路径。
+\end{resultbox}
+
+\section{章末练习}
+\begin{enumerate}
+  \item 在边长为两格的正方形方格中，一共有多少条最短路径？
+  \item 其中有多少条经过正方形的中心？
+\end{enumerate}
+{\small\color{rpsubtle}提示：以中心为界分成两段，分别计数，再应用乘法原理。\par}

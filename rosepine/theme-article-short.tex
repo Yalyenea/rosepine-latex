@@ -1,0 +1,24 @@
+% Narrow reading measure, unnumbered essay headings and a pull quote.
+\geometry{left=31mm,right=31mm,top=24mm,bottom=25mm}
+\pagestyle{plain}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{.7em}
+\linespread{1.24}\selectfont
+\usepackage{titlesec}
+\setcounter{secnumdepth}{0}
+\titleformat{\section}{\large\bfseries\color{chaptercolor}}{}{0pt}{}
+\titlespacing*{\section}{0pt}{.9em}{.15em}
+\newcommand{\essayheader}[3]{%
+  {\small\color{coveriris}#1\par}
+  {\color{coveraccent}\rule{20mm}{1.5pt}\par}
+  {\fontsize{26}{32}\selectfont\bfseries\color{rptext}#2\par}
+  {\small\color{rpsubtle}#3\par}
+  \vspace{.7em}
+}
+\newcommand{\pullquote}[1]{%
+  \begin{tcolorbox}[enhanced,frame hidden,sharp corners,boxrule=0pt,
+    borderline west={2pt}{0pt}{coveraccent},colback=rppage,
+    coltext=coveriris,fontupper=\large,left=10pt,right=5pt,top=2pt,bottom=2pt]
+  #1
+  \end{tcolorbox}
+}

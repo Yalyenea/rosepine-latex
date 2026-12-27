@@ -1,0 +1,24 @@
+% Technical report with a summary row and proportional bars.
+\setlength{\parindent}{0pt}
+\newcommand{\reportheader}[3]{%
+  \thispagestyle{rpfirst}
+  {\small\bfseries\color{chaptercolor}#1\par}
+  \vspace{.35em}
+  {\huge\bfseries\color{rptext}#2\par}
+  \vspace{.35em}
+  {\color{rpsubtle}#3\par}
+  {\color{coveraccent}\rule{\linewidth}{1.3pt}\par}
+}
+\newcommand{\reportmetric}[2]{%
+  \begin{minipage}[t]{.31\linewidth}
+    {\Large\bfseries\color{chaptercolor}#1\par}
+    {\small\color{rpsubtle}#2\par}
+  \end{minipage}%
+}
+\newcommand{\reportbar}[4][chaptercolor]{%
+  \par\noindent\makebox[.2\linewidth][l]{#2}%
+  \begin{minipage}{.64\linewidth}
+    \noindent\rlap{\color{rulecolor}\rule{\linewidth}{6pt}}%
+    {\color{#1}\rule{#3\linewidth}{6pt}}
+  \end{minipage}\hfill #4\par
+}

@@ -4,7 +4,8 @@
 )
 
 #let style(lang: "en", night: false) = {
-  let colors = if night {
+  let mode = sys.inputs.at("mode", default: "auto")
+  let colors = if mode == "night" or (mode == "auto" and night) {
     (page: rgb("191724"), cover: rgb("191724"), ink: rgb("e0def4"),
      muted: rgb("b1adc9"), pine: rgb("9ccfd8"), iris: rgb("c4a7e7"),
      love: rgb("eb6f92"), rose: rgb("ebbcba"), gold: rgb("f6c177"))

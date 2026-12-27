@@ -15,6 +15,13 @@
 }
 
 \begin{document}
-\makeexerciseheader
+\ifdefined\RosePineExam
+\examheader{Mathematics\quad Form A}{\insertexercisetitle}{45 minutes}
+  {Show your reasoning in the space provided.}
+  {Name \rule{45mm}{.4pt}\quad Student ID \rule{45mm}{.4pt}\quad Class \rule{32mm}{.4pt}}
+\scoretable{Question}{Total}{Points}{Score}
+\else
+  \makeexerciseheader
+\fi
 \input{problems/01.tex}
 \end{document}

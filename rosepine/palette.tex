@@ -1,5 +1,6 @@
 % Define \RosePineNight before loading the preamble to use Rosé Pine.
 \usepackage{xcolor}
+\ifdefined\RosePineDay\let\RosePineNight\undefined\fi
 \ifdefined\RosePineNight
   \definecolor{rpbase}{HTML}{191724}
   \definecolor{rpsurface}{HTML}{1f1d2e}
