@@ -9,4 +9,4 @@ just build
 # PDF: build/main.pdf
 ```
 
-Cover fields in `main.tex`; chapters in `manuscript/chapters/`.
+Cover fields in `manuscript/main.tex`; chapters in `manuscript/chapters/`.

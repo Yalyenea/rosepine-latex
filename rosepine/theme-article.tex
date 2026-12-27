@@ -4,7 +4,7 @@
 \titleformat{\section}
   {\normalfont\large\bfseries\color{sectioncolor}}
   {\thesection}{0.8em}{}
-  [\vspace{-4pt}{\color{rulecolor}\rule{0.28\textwidth}{0.8pt}}]
+  [\vspace{3pt}\titleline{\color{rulecolor}\rule{.28\textwidth}{.8pt}}]
 \titleformat{\subsection}
   {\normalfont\normalsize\bfseries\color{subsectioncolor}}
   {\thesubsection}{0.8em}{}
@@ -25,23 +25,32 @@
 \renewcommand{\footrulewidth}{0pt}
 \renewcommand{\sectionmark}[1]{\markboth{#1}{}}
 
+\fancypagestyle{rpfirst}{%
+  \fancyhf{}
+  \fancyfoot[C]{\small\color{rpsubtle}\thepage}
+  \renewcommand{\headrulewidth}{0pt}
+}
+
 \newcommand{\PaperTitle}{Title}
 \newcommand{\PaperAuthors}{Author}
 \newcommand{\PaperAffil}{}
 \newcommand{\PaperTag}{}
 
 \newcommand{\maketitlepage}{%
+  \thispagestyle{rpfirst}
   \begin{center}
-    {\color{coveraccent}\rule{\textwidth}{1.5pt}}\\[1.2em]
+    {\color{coveraccent}\rule{\textwidth}{1.5pt}}\\[.7em]
     {\LARGE\bfseries\color{covertxt}\PaperTitle\par}
-    \vspace{0.9em}
+    \vspace{0.35em}
     {\large\color{coverpine}\PaperAuthors\par}
     \vspace{0.35em}
     {\normalsize\color{rpsubtle}\PaperAffil\par}
-    \vspace{0.35em}
-    {\small\color{coveriris}\PaperTag\par}
-    \vspace{0.8em}
-    {\color{coverpine}\rule{0.35\textwidth}{0.8pt}}\\[1.0em]
+    \ifx\PaperTag\empty\else
+      \vspace{0.2em}
+      {\small\color{coveriris}\PaperTag\par}
+    \fi
+    \vspace{0.3em}
+    {\color{coverpine}\rule{0.35\textwidth}{0.8pt}}\par
   \end{center}
 }
 

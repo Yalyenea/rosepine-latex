@@ -1,0 +1,47 @@
+# BasicTeX · tlmgr package / required file (or executable with @)
+# Each non-comment line is read by just install.
+# 构建工具和编译引擎 / Build tools and engines
+latexmk       @latexmk
+latex-bin     @pdflatex
+xetex         @xelatex
+bibtex        @bibtex
+
+# 文档类与中英文字体 / Classes and fonts
+latex         article.cls
+beamer        beamer.cls
+ctex          ctexbeamer.cls
+xecjk         xeCJK.sty
+zhnumber      zhnumber.sty
+fontspec      fontspec.sty
+lm            lmodern.sty
+unicode-math  unicode-math.sty
+
+# 数学、表格与插图 / Math, tables and graphics
+amsmath       amsmath.sty
+amsfonts      amssymb.sty
+amscls        amsthm.sty
+mathtools     mathtools.sty
+tools         bm.sty
+booktabs      booktabs.sty
+colortbl      colortbl.sty
+graphics      graphicx.sty
+float         float.sty
+caption       caption.sty
+xcolor        xcolor.sty
+pgf           tikz.sty
+pgfopts       pgfopts.sty
+tikzfill      tikzfill.image.sty
+tcolorbox     tcolorbox.sty
+environ       environ.sty
+trimspaces    trimspaces.sty
+varwidth      varwidth.sty
+
+# 版式、目录与引用 / Layout, navigation and references
+geometry      geometry.sty
+titlesec      titlesec.sty
+fancyhdr      fancyhdr.sty
+enumitem      enumitem.sty
+microtype     microtype.sty
+hyperref      hyperref.sty
+bookmark      bookmark.sty
+natbib        natbib.sty

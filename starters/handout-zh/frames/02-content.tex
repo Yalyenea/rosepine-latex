@@ -1,24 +1,27 @@
-\section{概述}
+\section{从两端配对}
 
-\begin{frame}{讲义}
-  与幻灯同一套 \texttt{frames/}，用 Beamer \texttt{handout} + 四合一打印。
-  \begin{itemize}
-    \item 引擎：XeLaTeX + \texttt{ctexbeamer}
-    \item 纸张：A4，每页 4 帧
-  \end{itemize}
+\begin{frame}{如何快速算出前一百个正整数的和？}
+  把数列倒过来写一遍，再逐列相加。
+  \[
+    \begin{array}{rccccc}
+      S &= 1   &+ 2  &+ \cdots &+ 99 &+ 100 \\
+      S &= 100 &+ 99 &+ \cdots &+ 2  &+ 1   \\ \midrule
+      2S &= 101 &+ 101 &+ \cdots &+ 101 &+ 101
+    \end{array}
+  \]
+  每列的和都是 \alert{101}，一共 100 列，所以 $S=5050$。
 \end{frame}
 
-\section{示例}
+\section{推广到任意项数}
 
-\begin{frame}{公式}
-  \begin{block}{定义}
-    关键结论。
+\begin{frame}{等差数列求和}
+  \begin{block}{配对规律}
+    等差数列中，从两端数起位置相同的两项之和等于 $a_1+a_n$。
   \end{block}
-  \[ e^{i\pi}+1=0 \]
-\end{frame}
-
-\begin{frame}[plain]
-  \vfill\centering
-  {\Large\bfseries\color{chaptercolor} 谢谢\par}
-  \vfill
+  \[
+    S_n = \sum_{k=1}^{n} a_k = \frac{n(a_1+a_n)}{2}
+  \]
+  \begin{alertblock}{思考}
+    当 $n$ 是奇数时，中间的一项和谁配对？
+  \end{alertblock}
 \end{frame}

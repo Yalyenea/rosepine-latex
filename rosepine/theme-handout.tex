@@ -1,3 +1,19 @@
-% Rose Pine — printable 4-up handout (after theme-slide.tex).
+% Rose Pine — four widescreen frames per landscape A4 sheet.
 \usepackage{pgfpages}
-\pgfpagesuselayout{4 on 1}[a4paper,border shrink=5mm]
+\pgfpagesuselayout{4 on 1}[a4paper,landscape,border shrink=5mm]
+% pgfpages bypasses the normal page background. Paint the sheet behind the
+% first (upper-left) frame, in logical frame coordinates, before drawing it.
+\pgfpageslogicalpageoptions{1}{border code={%
+  \pgfusepath{discard}%
+  \pgfsetfillcolor{rppage}%
+  \pgfpathrectangle{\pgfpoint{-\paperwidth}{-2\paperheight}}%
+                   {\pgfpoint{4\paperwidth}{4\paperheight}}%
+  \pgfusepath{fill}}}
+% pgfpages ships each frame in a separate graphics scope.
+\AddToHook{env/beamer@framepauses/begin}{\normalcolor}
+\setbeamertemplate{background canvas}{%
+  \begin{tikzpicture}
+    \draw[fill=rppage,draw=rulecolor,line width=.6pt]
+      (0,0) rectangle (\paperwidth-.6pt,\paperheight-.6pt);
+  \end{tikzpicture}%
+}

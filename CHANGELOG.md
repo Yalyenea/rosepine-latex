@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-27
+
+- Added standalone English and Chinese Typst projects for all eight formats with `just typst KIND DEST [LANG]`. The paper starter can build both languages together.
+- Switched Beamer to a white canvas and added night mode to every LaTeX and Typst starter. Four-up handouts now use landscape A4.
+- Updated slide layouts, title pages and math examples. Book and thesis covers wrap long titles, and Chinese chapters use localized labels.
+- Added `just install` to check the [BasicTeX manifest](docs/tex-packages.txt) and install missing packages with `tlmgr`.
+- Fixed project paths containing spaces or shell variables. English pdfLaTeX entries use an editable English title when the directory name contains Chinese characters.
+- Expanded `just test` to cover 34 scaffold combinations. `just previews` and `just previews typst` now use the same generator as new projects.
+
 ## 2026-08-14
 
 - `just thesis DEST [zh|en]`: degree thesis (cover, abstract, declaration, bib).

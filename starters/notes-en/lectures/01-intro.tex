@@ -1,21 +1,33 @@
-\section{This lecture}
+\section{Sums of arithmetic sequences}
 
-Rose Pine \textbf{notes}: denser than slides, shorter than a book.
+Adding the integers from $1$ to $100$ takes $99$ additions. Pairing terms from opposite ends turns the same calculation into a multiplication.
 
-\begin{definition}[Sample]
-  Write the definition here.
+\begin{definition}[Arithmetic sequence]
+  A sequence $(a_k)$ is arithmetic if the difference $a_{k+1}-a_k$ is a constant $d$.
 \end{definition}
 
 \begin{theorem}
-  $a^2+b^2=c^2$.
+  Terms equally far from opposite ends of a finite arithmetic sequence sum to $a_1+a_n$.
 \end{theorem}
 
-\begin{example}
-  Take $3,4,5$.
-\end{example}
+\begin{proof}
+  Add the identities $a_k=a_1+(k-1)d$ and $a_{n+1-k}=a_n-(k-1)d$.
+\end{proof}
 
+\section{Reversing the sum}
+
+Write the first $n$ terms in order, then in reverse. Adding the two rows gives $n$ pairs with the same sum.
 \begin{formulabox}
 \[
-  e^{i\pi}+1=0
+  2S_n = \sum_{k=1}^{n}(a_k+a_{n+1-k})=n(a_1+a_n)
+  \qquad\Longrightarrow\qquad S_n=\frac{n(a_1+a_n)}{2}.
 \]
 \end{formulabox}
+
+\begin{example}
+  For $a_k=k$, we get $S_{100}=100\times101/2=5050$.
+\end{example}
+
+\begin{remark}
+  When $n$ is odd, the middle term pairs with itself.
+\end{remark}

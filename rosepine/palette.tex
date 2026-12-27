@@ -1,0 +1,51 @@
+% Define \RosePineNight before loading the preamble to use Rosé Pine.
+\usepackage{xcolor}
+\ifdefined\RosePineNight
+  \definecolor{rpbase}{HTML}{191724}
+  \definecolor{rpsurface}{HTML}{1f1d2e}
+  \definecolor{rpoverlay}{HTML}{26233a}
+  \definecolor{rpmuted}{HTML}{908caa}
+  \definecolor{rpsubtle}{HTML}{b1adc9}
+  \definecolor{rptext}{HTML}{e0def4}
+  \definecolor{rplove}{HTML}{eb6f92}
+  \definecolor{rpgold}{HTML}{f6c177}
+  \definecolor{rprose}{HTML}{ebbcba}
+  \definecolor{rppine}{HTML}{31748f}
+  \definecolor{rpfoam}{HTML}{9ccfd8}
+  \definecolor{rpiris}{HTML}{c4a7e7}
+  \colorlet{rppage}{rpbase}
+  \colorlet{chaptercolor}{rpfoam}
+  \colorlet{subsectioncolor}{rpiris}
+  \colorlet{linkcolor}{rplove}
+  \colorlet{boxbg}{rpoverlay}
+  \colorlet{boxframe}{rppine}
+\else
+  % Dawn accents on white paper. Keep the warm base for book covers.
+  \definecolor{rpbase}{HTML}{faf4ed}
+  \definecolor{rpsurface}{HTML}{fffaf3}
+  \definecolor{rpoverlay}{HTML}{f2e9e1}
+  \definecolor{rpmuted}{HTML}{9893a5}
+  \definecolor{rpsubtle}{HTML}{706b84}
+  \definecolor{rptext}{HTML}{575168}
+  \definecolor{rplove}{HTML}{b4637a}
+  \definecolor{rpgold}{HTML}{ea9d34}
+  \definecolor{rprose}{HTML}{d7827e}
+  \definecolor{rppine}{HTML}{286983}
+  \definecolor{rpfoam}{HTML}{56949f}
+  \definecolor{rpiris}{HTML}{907aa9}
+  \colorlet{rppage}{white}
+  \colorlet{chaptercolor}{rppine}
+  \colorlet{subsectioncolor}{rpiris!65!rptext}
+  \colorlet{linkcolor}{rplove!75!rptext}
+  \colorlet{boxbg}{rppine!5!rppage}
+  \colorlet{boxframe}{rpfoam}
+\fi
+\colorlet{sectioncolor}{rptext}
+\colorlet{citecolor}{chaptercolor}
+\colorlet{urlcolor}{subsectioncolor}
+\colorlet{rulecolor}{rptext!22!rppage}
+\colorlet{coverbg}{rpbase}
+\colorlet{covertxt}{rptext}
+\colorlet{coveraccent}{rprose}
+\colorlet{coverpine}{chaptercolor}
+\colorlet{coveriris}{subsectioncolor}

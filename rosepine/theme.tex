@@ -1,4 +1,4 @@
-% Rose Pine Dawn — shared theme core (no fonts, no class-specific headings).
+% Rose Pine — shared theme core (no fonts, no class-specific headings).
 % Fonts: fonts-en.tex (pdfLaTeX) or fonts-zh.tex (XeLaTeX) from the project preamble.
 % English: pdfLaTeX. Chinese: XeLaTeX.
 
@@ -31,34 +31,10 @@
 
 \usepackage[numbers,sort&compress]{natbib}
 
-\usepackage{xcolor}
-\definecolor{rpbase}{HTML}{faf4ed}
-\definecolor{rpsurface}{HTML}{fffaf3}
-\definecolor{rpoverlay}{HTML}{f2e9e1}
-\definecolor{rpmuted}{HTML}{9893a5}
-\definecolor{rpsubtle}{HTML}{797593}
-\definecolor{rptext}{HTML}{575168}
-\definecolor{rplove}{HTML}{b4637a}
-\definecolor{rpgold}{HTML}{ea9d34}
-\definecolor{rprose}{HTML}{d7827e}
-\definecolor{rppine}{HTML}{286983}
-\definecolor{rpfoam}{HTML}{56949f}
-\definecolor{rpiris}{HTML}{907aa9}
+\input{rosepine/palette.tex}
 
-\definecolor{chaptercolor}{HTML}{286983}
-\definecolor{sectioncolor}{HTML}{575168}
-\definecolor{subsectioncolor}{HTML}{907aa9}
-\definecolor{linkcolor}{HTML}{b4637a}
-\definecolor{citecolor}{HTML}{286983}
-\definecolor{urlcolor}{HTML}{907aa9}
-\definecolor{rulecolor}{HTML}{f2e9e1}
-\definecolor{boxframe}{HTML}{56949f}
-\definecolor{boxbg}{HTML}{f2e9e1}
-\definecolor{coverbg}{HTML}{faf4ed}
-\definecolor{covertxt}{HTML}{575168}
-\definecolor{coveraccent}{HTML}{d7827e}
-\definecolor{coverpine}{HTML}{286983}
-\definecolor{coveriris}{HTML}{907aa9}
+\pagecolor{rppage}
+\color{rptext}
 
 \linespread{1.30}\selectfont
 \setlength{\parskip}{0.45em}
@@ -93,13 +69,14 @@
 
 % skins only — avoid tcolorbox "most" (listingsutf8)
 \usepackage[skins]{tcolorbox}
+\tcbset{coltext=rptext,coltitle=rppage}
 \newtcolorbox{formulabox}[1][]{%
   enhanced, colback=boxbg, colframe=boxframe,
   boxrule=0.8pt, arc=3pt, left=6pt, right=6pt, top=4pt, bottom=4pt, #1
 }
 \newtcolorbox{resultbox}[1][]{%
-  enhanced, colback=rpgold!8, colframe=rpgold!80!black,
+  enhanced, colback=rpgold!9!rppage, colframe=rpgold,
   boxrule=0.8pt, arc=3pt, left=6pt, right=6pt, top=4pt, bottom=4pt, #1
 }
 
-\renewcommand{\thefootnote}{\textcolor{rplove}{\arabic{footnote}}}
+\renewcommand{\thefootnote}{\textcolor{linkcolor}{\arabic{footnote}}}

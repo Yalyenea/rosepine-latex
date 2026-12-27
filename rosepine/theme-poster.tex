@@ -1,4 +1,4 @@
-% Rose Pine Dawn — A0 poster.
+% Rose Pine — A0 poster.
 % Default landscape. Portrait: \posterlandscapefalse before \input{preamble}.
 % Three semantic columns with content-sized blocks and elastic vertical rhythm.
 \makeatletter
@@ -14,27 +14,14 @@
 \usepackage{booktabs}
 \usepackage{array}
 \usepackage{graphicx}
-\usepackage{xcolor}
-
-\definecolor{rptext}{HTML}{575168}
-\definecolor{rpsubtle}{HTML}{797593}
-\definecolor{rpsurface}{HTML}{fffaf3}
-\definecolor{rpoverlay}{HTML}{f2e9e1}
-\definecolor{rplove}{HTML}{b4637a}
-\definecolor{rppine}{HTML}{286983}
-\definecolor{rpfoam}{HTML}{56949f}
-\definecolor{rpiris}{HTML}{907aa9}
-\definecolor{covertxt}{HTML}{575168}
-\definecolor{coveraccent}{HTML}{d7827e}
-\definecolor{coverpine}{HTML}{286983}
-\definecolor{coveriris}{HTML}{907aa9}
+\input{rosepine/palette.tex}
 
 \usepackage{microtype}
 \usepackage[skins,raster]{tcolorbox}
 \usepackage{enumitem}
 \setlist{nosep,leftmargin=1.35em,itemsep=0.32em,topsep=0.25em}
 
-\pagecolor{white}
+\pagecolor{rppage}
 \color{rptext}
 \pagestyle{empty}
 \setlength{\parindent}{0pt}
@@ -64,10 +51,11 @@
 \tcbset{
   posterbox/.style={
     enhanced,
-    colback=white,
-    colframe=rppine!55,
-    coltitle=rppine,
-    colbacktitle=rppine!7,
+    coltext=rptext,
+    colback=rppage,
+    colframe=chaptercolor!55!rppage,
+    coltitle=chaptercolor,
+    colbacktitle=chaptercolor!7!rppage,
     fonttitle=\Large\PosterHeadingWeight,
     fontupper=\normalsize,
     boxrule=1.2pt,
@@ -79,22 +67,22 @@
     before skip=0pt,after skip=0pt,
   },
   posterfeature/.style={
-    colback=rppine!3,
-    colframe=rppine,
-    coltitle=white,
-    colbacktitle=rppine,
+    colback=chaptercolor!3!rppage,
+    colframe=chaptercolor,
+    coltitle=rppage,
+    colbacktitle=chaptercolor,
     boxrule=1.8pt,
   },
   posterquiet/.style={
     colback=rpsurface,
-    colframe=rpoverlay,
+    colframe=rulecolor,
     coltitle=covertxt,
     colbacktitle=rpsurface,
   },
   posterstatement/.style={
     enhanced,
     frame hidden,
-    colback=rppine!6,
+    colback=chaptercolor!6!rppage,
     borderline west={4pt}{0pt}{coveraccent},
     arc=0pt,
     left=18pt,right=18pt,top=10pt,bottom=10pt,
@@ -128,7 +116,7 @@
         \end{tcolorbox}
       \fi
       \vspace{10pt}
-      \noindent{\color{rpoverlay}\rule{\textwidth}{2pt}\par}
+      \noindent{\color{rulecolor}\rule{\textwidth}{2pt}\par}
       \vspace*{10pt}
     \end{minipage}%
   }%
@@ -157,7 +145,7 @@
   \noindent{\Large\PosterHeadingWeight\color{coveraccent}#1\hspace{0.55em}%
     \textcolor{covertxt}{#2}\par}
   \vspace{6pt}
-  {\color{rpoverlay}\rule{\linewidth}{2pt}\par}
+  {\color{rulecolor}\rule{\linewidth}{2pt}\par}
   \vspace{12pt}%
 }
 

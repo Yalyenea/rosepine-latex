@@ -2,92 +2,87 @@
 
 [English](README.md) · [中文](README_zh.md)
 
-[Rosé Pine Dawn](https://rosepinetheme.com) 的 XeLaTeX / pdfLaTeX 模板。
+用 [Rosé Pine](https://rosepinetheme.com) 配色写书、排论文或做演示。八类模板均支持 LaTeX 和 Typst，提供中英文示例。生成的项目自带主题，离开这个仓库也能编译。
 
-英文用 **pdfLaTeX**，中文用 **XeLaTeX**。
+| | 日间 | 夜间 |
+|---|---|---|
+| Beamer | ![白底封面](docs/previews/slide-zh-1.png) | ![深色封面](docs/previews/slide-zh-night.png) |
+| Typst | ![日间公式和提示框](docs/previews/typst-slide-zh.png) | ![夜间公式和提示框](docs/previews/typst-slide-zh-night.png) |
+
+## 快速开始
+
+先安装 [`just`](https://github.com/casey/just) 和 Python 3。中文模板还需要华文中宋（`STZhongsong`）。
 
 ```bash
-git clone git@github.com:Yalyenea/rosepine-latex.git
+git clone https://github.com/Yalyenea/rosepine-latex.git
 cd rosepine-latex
-just book ~/Projects/my-book zh
-cd ~/Projects/my-book && just build
 ```
 
-`DEST` 是新工程目录（相对当前目录，或绝对路径）。然后 `cd DEST && just build`。
+### LaTeX
 
-| 命令 | 默认 | 种类 | 写这里 |
-|------|------|------|--------|
-| `just book DEST [zh\|en]` | `zh` | 书 | `manuscript/chapters/` |
-| `just thesis DEST [zh\|en]` | `zh` | 学位论文 | `manuscript/chapters/` |
-| `just paper DEST [bi\|en\|zh]` | `bi` | 论文 | `inputs/` / `inputs_zh/` |
-| `just slide DEST [zh\|en]` | `zh` | 16:9 幻灯 | `frames/` |
-| `just notes DEST [zh\|en]` | `zh` | 讲义 | `lectures/` |
-| `just handout DEST [zh\|en]` | `zh` | 4 合 1 | `frames/` |
-| `just exercises DEST [zh\|en]` | `zh` | 习题 | `problems/` |
-| `just poster DEST [zh\|en]` | `zh` | A0 海报（默认横版） | `main.tex` |
+macOS 安装 BasicTeX 后，在仓库根目录执行以下命令。英文使用 pdfLaTeX，中文使用 XeLaTeX。
 
-中英书各建一个工程。海报竖版：在 `\input{preamble}` 之前写 `\posterlandscapefalse`。
-
-## 结构
-
-本仓库是工厂。`just <种类> DEST` 把对应 starter 拷到 `DEST` 并填好标题。
-
-```
-rosepine-latex/
-  rosepine/           共享主题
-  starters/           每种 × 每种语言一份
-  scripts/scaffold.sh 上面那些 just 配方会调用
-  docs/previews/      README 里的预览图
-  justfile            just book / thesis / paper / …
+```bash
+just install
+just slide ~/Projects/talk zh
+cd ~/Projects/talk
+just build
 ```
 
-| 路径 | 作用 |
-|------|------|
-| `rosepine/` | 共享主题，只在这里改 |
-| `starters/book-en`、`book-zh` | 书 |
-| `starters/thesis-en`、`thesis-zh` | 学位论文 |
-| `starters/paper` | 论文（`bi` 中英都留） |
-| `starters/slide-*` | 16:9 Beamer |
-| `starters/notes-*` | 讲义 |
-| `starters/handout-*` | 同一套 `frames/`，A4 四合一 |
-| `starters/exercises-*` | 习题 |
-| `starters/poster-*` | A0 海报 |
-| `docs/previews/` | 下面那些首页图 |
+打开 `main.pdf`。在 `main.tex` 中编辑标题和作者，在 `frames/` 中编辑幻灯片。
 
-`just book DEST` 会拷一份 starter，并写入 `rosepine/`。新工程里有 `justfile`、`preamble.tex` 和 `just build`。标题和作者在 `main.tex`。
+`just install` 按[宏包和构建工具清单](docs/tex-packages.txt)检查环境，用 `kpsewhich` 查找文件，用 `PATH` 查找程序。缺包时调用 `tlmgr install`，需要写入系统目录时会通过 `sudo` 请求管理员权限。字体需另行安装。可指定镜像，例如运行 `just install https://mirrors.tuna.tsinghua.edu.cn/CTAN/systems/texlive/tlnet`。
 
-```
-# 书 / 学位论文
-manuscript/main.tex          封面字段（学位论文还有学校、学位、导师）
-manuscript/chapters.tex      章节清单
-manuscript/chapters/         在这里写章
-manuscript/refs.bib          学位论文参考文献
-manuscript/imgs/
-build/main.pdf               just build 之后
+### Typst
 
-# 论文
-main.tex / main_zh.tex       英文 / 中文入口
-inputs/ / inputs_zh/         各节
-refs.bib
-build/<目录>-en.pdf          just build-en
-build/<目录>-zh.pdf          just build-zh
+安装 Typst CLI 后，从仓库根目录开始。Typst 自带 New Computer Modern 西文字体，可以跳过 `just install`。
 
-# 幻灯 / 4 合 1
-frames/                      一页一个文件
-imgs/
-
-# 讲义
-lectures/
-
-# 习题
-problems/                    一份作业一个文件
-
-# 海报
-main.tex                     顶栏和 posterbox
-imgs/
+```bash
+just typst slide ~/Projects/typst-talk zh
+cd ~/Projects/typst-talk
+just build
 ```
 
-## 预览
+编辑 `main.typ`，打开 `build/main.pdf`。运行 `just watch` 后，每次保存都会重新编译。
+
+## 选择模板
+
+在仓库根目录运行 `just 类型 目标目录 [语言]` 创建 LaTeX 项目，或用 `just typst 类型 目标目录 [语言]` 创建 Typst 项目。目标目录必须尚未创建。语言可选 `zh` 或 `en`，默认中文。`paper` 默认使用 `bi`，同时生成中英文两份论文。
+
+| 类型 | 用途 | LaTeX 正文位置 | LaTeX 输出 |
+|---|---|---|---|
+| `book` | 书籍 | `manuscript/chapters/` | `build/main.pdf` |
+| `thesis` | 学位论文 | `manuscript/chapters/` | `build/main.pdf` |
+| `paper` | 论文 | `inputs/`、`inputs_zh/` | `build/<目录名>-en.pdf`、`build/<目录名>-zh.pdf` |
+| `slide` | 16∶9 幻灯片 | `frames/` | `main.pdf` |
+| `handout` | 横版 A4 四合一讲义 | `frames/` | `main.pdf` |
+| `notes` | 课程笔记 | `lectures/` | `main.pdf` |
+| `exercises` | 习题与解答 | `problems/` | `main.pdf` |
+| `poster` | A0 海报 | `main.tex` | `main.pdf` |
+
+- **书籍和学位论文**　在 `manuscript/main.tex` 填封面，在 `manuscript/chapters.tex` 登记正文章节。学位论文的参考文献在 `manuscript/refs.bib`。
+- **LaTeX 论文**　英文入口为 `main.tex`，中文为 `main_zh.tex`，共用 `refs.bib`。`just build` 编译已有入口，也可以用 `just build-en` 或 `just build-zh` 单独编译。目录名含中文时，英文标题暂用 `Project Title`，请在英文入口中修改。
+- **Typst 项目**　单语项目统一使用 `main.typ`。双语论文的中文入口为 `main_zh.typ`，输出到 `build/main_zh.pdf`。运行 `just watch main_zh` 可以只监听中文版。
+
+## 调整外观
+
+默认幻灯片和正文使用白底，书籍和学位论文的日间封面保留暖色底。修改后运行 `just build`。
+
+| 设置 | LaTeX | Typst |
+|---|---|---|
+| 夜间模式 | 在入口文件加载导言区之前，取消 `\def\RosePineNight{}` 这一行的注释 | 将 `style(...)` 中的 `night: false` 改为 `night: true` |
+| 四合一讲义 | 用 `just handout` 创建项目，复用幻灯片的 `frames/` 和相应的引入顺序 | 在 `#deck` 中设 `handout: true` |
+| 竖版海报 | 在 `\input{preamble}` 前将 `\posterlandscapetrue` 改成 `\posterlandscapefalse` | 在 `#poster` 中设 `landscape: false` |
+
+## 修改主题与验证
+
+仓库的 `rosepine/` 存放共享主题，`starters/` 存放模板。`scripts/scaffold.sh` 在创建项目时复制对应的主题文件。已有项目不会自动更新，升级前请先比对项目中的 `rosepine/`，保留自己的修改。
+
+- `just` 列出命令。`just test` 检查 34 种项目生成组合，无需运行编译器。
+- `just previews` 编译 LaTeX 示例并更新 `docs/previews/`，需要 Poppler 的 `pdftoppm`。`just previews typst` 更新上方的 Typst 幻灯片预览。
+
+<details>
+<summary>查看八类 LaTeX 模板的中英文样张</summary>
 
 | | 中文 | 英文 |
 |---|:---:|:---:|
@@ -96,14 +91,10 @@ imgs/
 | 论文 | <img src="docs/previews/paper-zh.png" width="260" alt="中文论文"> | <img src="docs/previews/paper-en.png" width="260" alt="英文论文"> |
 | 幻灯 | <img src="docs/previews/slide-zh-1.png" width="260" alt="中文幻灯"> | <img src="docs/previews/slide-en-1.png" width="260" alt="英文幻灯"> |
 | 讲义 | <img src="docs/previews/notes-zh.png" width="260" alt="中文讲义"> | <img src="docs/previews/notes-en.png" width="260" alt="英文讲义"> |
-| 4 合 1 | <img src="docs/previews/handout-zh.png" width="260" alt="中文手出"> | <img src="docs/previews/handout-en.png" width="260" alt="英文手出"> |
+| 4 合 1 | <img src="docs/previews/handout-zh.png" width="260" alt="中文四合一讲义"> | <img src="docs/previews/handout-en.png" width="260" alt="英文四合一讲义"> |
 | 习题 | <img src="docs/previews/exercises-zh.png" width="260" alt="中文习题"> | <img src="docs/previews/exercises-en.png" width="260" alt="英文习题"> |
 | 海报 | <img src="docs/previews/poster-zh.png" width="260" alt="中文海报"> | <img src="docs/previews/poster-en.png" width="260" alt="英文海报"> |
 
-## 依赖
+</details>
 
-- [`just`](https://github.com/casey/just)、`latexmk`、TeX Live
-- 英文：pdfLaTeX，Latin Modern（`lmodern`）
-- 中文：XeLaTeX，本机 **STZhongsong**（华文中宋）
-
-MIT。配色：[Rosé Pine Dawn](https://rosepinetheme.com)。
+[MIT](LICENSE) · [Rosé Pine](https://rosepinetheme.com)
