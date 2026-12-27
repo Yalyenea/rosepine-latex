@@ -2,6 +2,8 @@
 \newif\ifposterlandscape
 \posterlandscapetrue
 % 竖版：\posterlandscapefalse
+% 取消下一行的注释，启用夜间模式。
+% \def\RosePineNight{}
 \input{preamble}
 
 \renewcommand{\PosterTitle}{经验谱分布与 Marchenko--Pastur 律}
@@ -19,7 +21,7 @@
 \begin{posterblock}{背景}
   高维协方差估计里，样本维数 $p$ 与样本量 $n$ 经常同阶。
   经典极限 $p$ 固定、$n\to\infty$ 不再适用：样本协方差的特征值会
-  \textcolor{rppine}{系统性地}偏离总体特征值，铺成一段有宽度的连续谱。
+  \textcolor{chaptercolor}{系统性地}偏离总体特征值，铺成一段有宽度的连续谱。
 
   同一现象贯穿主成分分析、谱聚类、金融相关阵清洗与阵列信号处理。
   若不先理解噪声造成的谱铺展，阈值、因子个数与波达方向估计都会偏。
@@ -58,7 +60,7 @@
 \postercolumnheading{02}{谱分布}
 
 \begin{posterblock}{Marchenko--Pastur}
-  \textcolor{rppine}{定理（白噪声）。}
+  \textcolor{chaptercolor}{定理（白噪声）。}
   若 $\Sigma=I_p$，条目满足四阶矩，则 $\mu_n$ 几乎处处弱收敛到
   \[
     \begin{aligned}
@@ -87,7 +89,7 @@
           \draw[rpsubtle,line width=1pt] (\x,-0.04) -- (\x,0.04);
           \node[below,color=rpsubtle] at (\x,-0.07) {\lab};
         }
-        \path[fill=coveraccent!14,draw=none]
+        \path[fill=coveraccent!14!rppage,draw=none]
           (0.27,0) plot[domain=0.27:2.23,samples=80,smooth]
           (\x, {0.52*sqrt((2.25-\x)*(\x-0.25))/\x}) -- (2.23,0) -- cycle;
         \draw[coveraccent,line width=2.8pt,domain=0.27:2.23,samples=80,smooth]
@@ -115,7 +117,7 @@
   \[
     m=m_{\mu_\Sigma}\!\Bigl(z-\gamma\int\frac{t}{1+tm}\,\mathrm{d}\mu_\Sigma(t)\Bigr).
   \]
-  孤立特征值 $\ell>\ell_c=1+\sqrt{\gamma}$ 发生 \textcolor{rppine}{BBP 相变}：
+  孤立特征值 $\ell>\ell_c=1+\sqrt{\gamma}$ 发生 \textcolor{chaptercolor}{BBP 相变}：
   子临界被吞进噪声窗；超临界
   $\lambda_{\mathrm{spike}}\approx \ell+\gamma\ell/(\ell-1)$，
   特征向量重叠趋于 $1-\gamma/(\ell-1)^2$。

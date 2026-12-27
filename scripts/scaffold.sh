@@ -6,6 +6,7 @@ FACTORY="$(cd "$(dirname "$0")/.." && pwd)"
 KIND="${1:-}"
 DEST_ARG="${2:-}"
 VARIANT="${3:-}"
+ENGINE="${4:-latex}"
 
 usage() {
   cat <<'EOF'
@@ -18,6 +19,8 @@ Usage:
   scaffold.sh handout   DEST [zh|en]
   scaffold.sh exercises DEST [zh|en]
   scaffold.sh poster    DEST [zh|en]
+
+  scaffold.sh KIND DEST LANG typst          # same kinds and languages
 
 DEST is the new project directory (absolute, or relative to $PWD).
 EOF
@@ -40,8 +43,11 @@ DAY="$(date +%d)"
 
 replace_in_tree() {
   local dest="$1"
-  python3 - "$dest" <<'PY'
+  python3 - "$dest" "$ENGINE" "$VARIANT" <<'PY'
+import json
+import shlex
 import sys
+import unicodedata
 from pathlib import Path
 
 dest = Path(sys.argv[1])
@@ -53,22 +59,13 @@ for line in env_path.read_text(encoding="utf-8").splitlines():
     k, v = line.split("=", 1)
     vals[k] = v
 
-keys = [
-    "++PROJECT-SLUG++",
-    "++PAPER-ID++",
-    "++PROJECT-TITLE++",
-    "++PROJECT-TITLE-ZH++",
-    "++PROJECT-SUBTITLE++",
-    "++PROJECT-SUBTITLE-ZH++",
-    "++PROJECT-AUTHORS++",
-    "++PROJECT-AFFIL++",
-    "++COURSE++",
-    "++DUE++",
-    "++YEAR++",
-    "++MONTH++",
-    "++DAY++",
-]
-suffixes = {".tex", ".md", ".bib"}
+# The English pdfLaTeX starter cannot typeset a CJK directory name.
+if sys.argv[2] == "latex" and sys.argv[3] in ("en", "bi"):
+    if any(unicodedata.east_asian_width(c) in ("W", "F") for c in dest.name):
+        vals["++PROJECT-TITLE++"] = "Project Title"
+        print("Set the English title in main.tex. The directory name contains wide characters.", file=sys.stderr)
+
+suffixes = {".tex", ".typ", ".md", ".bib"}
 names = {"justfile", "Justfile"}
 
 for path in dest.rglob("*"):
@@ -80,134 +77,124 @@ for path in dest.rglob("*"):
         continue
     text = path.read_text(encoding="utf-8")
     orig = text
-    for k in keys:
-        text = text.replace(k, vals.get(k, ""))
+    for k, value in vals.items():
+        if k not in text:
+            continue
+        if path.suffix == ".typ" and k != "++HANDOUT++":
+            value = json.dumps(value, ensure_ascii=False)[1:-1]
+        elif path.suffix == ".tex":
+            escapes = {c: "\\" + c for c in "&%$#_{}"}
+            escapes.update({"\\": r"\textbackslash{}", "~": r"\textasciitilde{}", "^": r"\textasciicircum{}"})
+            value = "".join(escapes.get(c, c) for c in value)
+        text = text.replace(k, value)
     if text != orig:
         path.write_text(text, encoding="utf-8")
-env_path.unlink(missing_ok=True)
+env_path.unlink()
+print(f"Created: {dest}")
+print(f"Next: cd {shlex.quote(str(dest))} && just build")
 PY
 }
 
 case "$KIND" in
-  book|thesis)
-    VARIANT="${VARIANT:-zh}"
-    case "$VARIANT" in zh|en) ;; *) echo "$KIND lang must be zh|en"; exit 1 ;; esac
-    SRC="$FACTORY/starters/${KIND}-$VARIANT"
-    SLUG="$BASE"
-    PAPER_ID="$BASE"
-    if [[ "$VARIANT" == "zh" ]]; then
-      TITLE="Project Title"
-      TITLE_ZH="$BASE"
-      AUTHORS="作者"
-      if [[ "$KIND" == "thesis" ]]; then
-        SUBTITLE="Subtitle"
-        SUBTITLE_ZH="副标题"
-        AFFIL="学校 / 学院"
-      else
-        SUBTITLE="Subtitle"
-        SUBTITLE_ZH="副标题"
-        AFFIL=""
-      fi
-    else
-      TITLE="$BASE"
-      TITLE_ZH="$BASE"
-      AUTHORS="Author"
-      if [[ "$KIND" == "thesis" ]]; then
-        SUBTITLE="Subtitle"
-        SUBTITLE_ZH="副标题"
-        AFFIL="University"
-      else
-        SUBTITLE="Subtitle"
-        SUBTITLE_ZH="副标题"
-        AFFIL=""
-      fi
-    fi
-    COURSE=""
-    DUE=""
-    ;;
   paper)
     VARIANT="${VARIANT:-bi}"
     case "$VARIANT" in bi|en|zh) ;; *) echo "paper lang must be bi|en|zh"; exit 1 ;; esac
     SRC="$FACTORY/starters/paper"
-    SLUG="$BASE"
-    PAPER_ID="$BASE"
-    TITLE="$BASE"
-    TITLE_ZH="$BASE"
-    SUBTITLE=""
-    SUBTITLE_ZH=""
-    AUTHORS="Author"
-    AFFIL="Affiliation"
-    COURSE=""
-    DUE=""
     ;;
-  slide|notes|handout|exercises|poster)
+  book|thesis|slide|notes|handout|exercises|poster)
     VARIANT="${VARIANT:-zh}"
     case "$VARIANT" in zh|en) ;; *) echo "$KIND lang must be zh|en"; exit 1 ;; esac
-    SRC="$FACTORY/starters/${KIND}-$VARIANT"
-    SLUG="$BASE"
-    PAPER_ID="$BASE"
-    AFFIL=""
-    DUE=""
-    if [[ "$VARIANT" == "zh" ]]; then
-      TITLE="Project Title"
-      TITLE_ZH="$BASE"
-      AUTHORS="作者"
-      case "$KIND" in
-        slide) SUBTITLE="Subtitle"; SUBTITLE_ZH="副标题"; COURSE="" ;;
-        notes) SUBTITLE="Lecture"; SUBTITLE_ZH="第 1 讲"; COURSE="课程" ;;
-        handout) SUBTITLE="Handout"; SUBTITLE_ZH="讲义"; COURSE="" ;;
-        exercises) SUBTITLE="Homework 1"; SUBTITLE_ZH="作业 1"; COURSE="课程"; DUE="截止日期：待填" ;;
-        poster) SUBTITLE="Poster"; SUBTITLE_ZH="海报"; COURSE="单位 / 会议" ;;
-      esac
+    SRC="$FACTORY/starters/$KIND-$VARIANT"
+    ;;
+  *) usage ;;
+esac
+
+TITLE="$BASE"
+TITLE_ZH="$BASE"
+AUTHORS="Author"
+SUBTITLE="Subtitle"
+SUBTITLE_ZH="副标题"
+AFFIL=""
+COURSE=""
+DUE=""
+HANDOUT=false
+if [[ "$VARIANT" == zh && "$KIND" != paper ]]; then
+  TITLE="Project Title"
+  AUTHORS="作者"
+fi
+
+case "$KIND" in
+  thesis)
+    if [[ "$VARIANT" == zh ]]; then AFFIL="学校 / 学院"; else AFFIL="University"; fi
+    ;;
+  paper)
+    AFFIL="Affiliation"
+    ;;
+  notes|exercises)
+    if [[ "$VARIANT" == zh ]]; then COURSE="课程"; else COURSE="Course"; fi
+    if [[ "$KIND" == notes ]]; then
+      SUBTITLE="Lecture 1"
+      SUBTITLE_ZH="第 1 讲"
     else
-      TITLE="$BASE"
-      TITLE_ZH="$BASE"
-      AUTHORS="Author"
-      case "$KIND" in
-        slide) SUBTITLE="Subtitle"; SUBTITLE_ZH="副标题"; COURSE="" ;;
-        notes) SUBTITLE="Lecture 1"; SUBTITLE_ZH="第 1 讲"; COURSE="Course" ;;
-        handout) SUBTITLE="Handout"; SUBTITLE_ZH="讲义"; COURSE="" ;;
-        exercises) SUBTITLE="Homework 1"; SUBTITLE_ZH="作业 1"; COURSE="Course"; DUE="Due: TBA" ;;
-        poster) SUBTITLE="Poster"; SUBTITLE_ZH="海报"; COURSE="Affiliation / venue" ;;
-      esac
+      SUBTITLE="Homework 1"
+      SUBTITLE_ZH="作业 1"
+      if [[ "$VARIANT" == zh ]]; then DUE="截止日期：待填"; else DUE="Due: TBA"; fi
     fi
     ;;
-  *)
-    usage
+  poster)
+    if [[ "$VARIANT" == zh ]]; then COURSE="单位 / 会议"; else COURSE="Affiliation / venue"; fi
+    ;;
+  handout)
+    SUBTITLE="Handout"
+    SUBTITLE_ZH="讲义"
+    HANDOUT=true
     ;;
 esac
 
-[[ -d "$SRC" ]] || { echo "missing starter: $SRC"; exit 1; }
 [[ ! -e "$DEST" ]] || { echo "target exists: $DEST"; exit 1; }
-
-mkdir -p "$(dirname "$DEST")"
-cp -R "$SRC" "$DEST"
-
-case "$KIND" in
-  book|thesis)
-    rm -rf "$DEST/manuscript/rosepine"
-    cp -R "$FACTORY/rosepine" "$DEST/manuscript/rosepine"
-    ;;
-  paper)
-    rm -rf "$DEST/rosepine"
-    cp -R "$FACTORY/rosepine" "$DEST/rosepine"
-    if [[ "$VARIANT" == "en" ]]; then
-      rm -f "$DEST/main_zh.tex" "$DEST/preamble_zh.tex"
-      rm -rf "$DEST/inputs_zh"
-    elif [[ "$VARIANT" == "zh" ]]; then
-      rm -f "$DEST/main.tex" "$DEST/preamble.tex"
-      rm -rf "$DEST/inputs"
+case "$ENGINE" in
+  typst)
+    SRC="$FACTORY/starters/typst"
+    TEMPLATE="$KIND"
+    if [[ "$KIND" == handout ]]; then TEMPLATE=slide; fi
+    mkdir -p "$DEST/imgs"
+    cp "$SRC/justfile" "$DEST/"
+    cp -R "$FACTORY/rosepine/typst" "$DEST/rosepine"
+    if [[ "$VARIANT" == bi ]]; then
+      cp "$SRC/paper-en.typ" "$DEST/main.typ"
+      cp "$SRC/paper-zh.typ" "$DEST/main_zh.typ"
+    else
+      cp "$SRC/$TEMPLATE-$VARIANT.typ" "$DEST/main.typ"
+    fi
+    if [[ "$KIND" == paper || "$KIND" == thesis ]]; then
+      cp "$SRC/refs.bib" "$DEST/"
     fi
     ;;
-  slide|notes|handout|exercises|poster)
-    rm -rf "$DEST/rosepine"
-    cp -R "$FACTORY/rosepine" "$DEST/rosepine"
+  latex)
+    [[ -d "$SRC" ]] || { echo "missing starter: $SRC"; exit 1; }
+    mkdir -p "$(dirname "$DEST")"
+    cp -R "$SRC" "$DEST"
+    theme="$DEST/rosepine"
+    case "$KIND" in
+      book|thesis) theme="$DEST/manuscript/rosepine" ;;
+      paper)
+        if [[ "$VARIANT" == en ]]; then
+          rm -f "$DEST/main_zh.tex" "$DEST/preamble_zh.tex"
+          rm -rf "$DEST/inputs_zh"
+        elif [[ "$VARIANT" == zh ]]; then
+          rm -f "$DEST/main.tex" "$DEST/preamble.tex"
+          rm -rf "$DEST/inputs"
+        fi
+        ;;
+    esac
+    mkdir "$theme"
+    cp "$FACTORY"/rosepine/*.tex "$theme/"
     ;;
+  *) usage ;;
 esac
 
 {
-  printf '%s=%s\n' "++PROJECT-SLUG++" "$SLUG"
-  printf '%s=%s\n' "++PAPER-ID++" "$PAPER_ID"
+  printf '%s=%s\n' "++HANDOUT++" "$HANDOUT"
   printf '%s=%s\n' "++PROJECT-TITLE++" "$TITLE"
   printf '%s=%s\n' "++PROJECT-TITLE-ZH++" "$TITLE_ZH"
   printf '%s=%s\n' "++PROJECT-SUBTITLE++" "$SUBTITLE"
@@ -222,6 +209,3 @@ esac
 } > "$DEST/.scaffold-env"
 
 replace_in_tree "$DEST"
-
-echo "Created: $DEST"
-echo "Next: cd $DEST && just build"

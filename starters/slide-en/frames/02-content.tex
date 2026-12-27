@@ -1,33 +1,28 @@
-\section{Overview}
+\section{Pairing opposite terms}
 
-\begin{frame}{This deck}
-  Same \textbf{Rose Pine Dawn} palette and Latin Modern Roman as the book templates.
-  \begin{itemize}
-    \item Engine: pdfLaTeX + \texttt{beamer}
-    \item Aspect: 16:9
-    \item Not the default Warsaw / Madrid themes
-  \end{itemize}
+\begin{frame}{How fast can we add the numbers from 1 to 100?}
+  Write the sum in reverse order, then add each column.
+  \[
+    \begin{array}{rccccc}
+      S &= 1   &+ 2  &+ \cdots &+ 99 &+ 100 \\
+      S &= 100 &+ 99 &+ \cdots &+ 2  &+ 1   \\ \midrule
+      2S &= 101 &+ 101 &+ \cdots &+ 101 &+ 101
+    \end{array}
+  \]
+  All 100 columns add up to \alert{101} each, so $S=5050$.
 \end{frame}
 
-\section{Examples}
+\section{Generalizing to any length}
 
-\begin{frame}{Math and callouts}
-  \begin{block}{Definition}
-    Put a key point in a \texttt{block}.
+\begin{frame}{Summing an arithmetic sequence}
+  \begin{block}{Pairing rule}
+    In an arithmetic sequence, terms equally far from opposite ends
+    always sum to $a_1+a_n$.
   \end{block}
-  \begin{equation*}
-    e^{i\pi} + 1 = 0
-  \end{equation*}
-  \begin{alertblock}{Note}
-    Warnings use \texttt{alertblock}.
+  \[
+    S_n = \sum_{k=1}^{n} a_k = \frac{n(a_1+a_n)}{2}
+  \]
+  \begin{alertblock}{Question}
+    Which term pairs with the middle term when $n$ is odd?
   \end{alertblock}
-\end{frame}
-
-\begin{frame}[plain]
-  \vfill
-  \centering
-  {\Large\bfseries\color{chaptercolor} Thank you\par}
-  \vspace{0.6em}
-  {\color{coveraccent}\rule{0.22\textwidth}{1.2pt}}
-  \vfill
 \end{frame}

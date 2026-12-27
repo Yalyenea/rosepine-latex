@@ -1,21 +1,33 @@
-\section{本讲要点}
+\section{等差数列的前 \texorpdfstring{$n$}{n} 项和}
 
-这是 Rose Pine \textbf{讲义}模板：比书短、比幻灯密。定理环境在 preamble 里定义一次。
+从 $1$ 加到 $100$，逐项相加需要做 $99$ 次加法。观察两端的数，可以把问题化成一次乘法。
 
-\begin{definition}[样本]
-  定义写在这里。
+\begin{definition}[等差数列]
+  若相邻两项之差 $a_{k+1}-a_k$ 为常数 $d$，则称 $(a_k)$ 为等差数列，$d$ 为公差。
 \end{definition}
 
 \begin{theorem}
-  $a^2+b^2=c^2$。
+  等差数列中，从两端数起位置相同的两项之和为 $a_1+a_n$。
 \end{theorem}
 
-\begin{example}
-  取 $3,4,5$。
-\end{example}
+\begin{proof}
+  由 $a_k=a_1+(k-1)d$ 和 $a_{n+1-k}=a_n-(k-1)d$，两式相加即得。
+\end{proof}
 
+\section{倒序相加}
+
+把前 $n$ 项按正序和倒序各写一次。两行相加得到 $n$ 对数，每对之和相同。
 \begin{formulabox}
 \[
-  e^{i\pi}+1=0
+  2S_n = \sum_{k=1}^{n}(a_k+a_{n+1-k})=n(a_1+a_n)
+  \qquad\Longrightarrow\qquad S_n=\frac{n(a_1+a_n)}{2}.
 \]
 \end{formulabox}
+
+\begin{example}
+  取 $a_k=k$，则 $S_{100}=100\times101/2=5050$。
+\end{example}
+
+\begin{remark}
+  当 $n$ 是奇数时，中间一项与自己配对，公式依然成立。
+\end{remark}

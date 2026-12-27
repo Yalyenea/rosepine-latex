@@ -1,24 +1,28 @@
-\section{Overview}
+\section{Pairing opposite terms}
 
-\begin{frame}{Handout}
-  Same \texttt{frames/} as the slide starter; Beamer \texttt{handout} + 4-up.
-  \begin{itemize}
-    \item Engine: pdfLaTeX + \texttt{beamer}
-    \item Paper: A4, four frames per page
-  \end{itemize}
+\begin{frame}{How fast can we add the numbers from 1 to 100?}
+  Write the sum in reverse order, then add each column.
+  \[
+    \begin{array}{rccccc}
+      S &= 1   &+ 2  &+ \cdots &+ 99 &+ 100 \\
+      S &= 100 &+ 99 &+ \cdots &+ 2  &+ 1   \\ \midrule
+      2S &= 101 &+ 101 &+ \cdots &+ 101 &+ 101
+    \end{array}
+  \]
+  All 100 columns add up to \alert{101} each, so $S=5050$.
 \end{frame}
 
-\section{Example}
+\section{Generalizing to any length}
 
-\begin{frame}{Math}
-  \begin{block}{Definition}
-    A key point.
+\begin{frame}{Summing an arithmetic sequence}
+  \begin{block}{Pairing rule}
+    In an arithmetic sequence, terms equally far from opposite ends
+    always sum to $a_1+a_n$.
   \end{block}
-  \[ e^{i\pi}+1=0 \]
-\end{frame}
-
-\begin{frame}[plain]
-  \vfill\centering
-  {\Large\bfseries\color{chaptercolor} Thank you\par}
-  \vfill
+  \[
+    S_n = \sum_{k=1}^{n} a_k = \frac{n(a_1+a_n)}{2}
+  \]
+  \begin{alertblock}{Question}
+    Which term pairs with the middle term when $n$ is odd?
+  \end{alertblock}
 \end{frame}

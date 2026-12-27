@@ -1,4 +1,6 @@
 \documentclass[12pt,oneside,openany]{book}
+% Uncomment the next line for night mode.
+% \def\RosePineNight{}
 \input{preamble}
 
 \renewcommand{\CoverTitle}{++PROJECT-TITLE++}
@@ -21,10 +23,11 @@
 
 \fancypagestyle{plain}{
   \fancyhf{}
-  \fancyfoot[C]{\color{rpmuted}\thepage}
+  \fancyfoot[C]{\color{rpsubtle}\thepage}
   \renewcommand{\headrulewidth}{0pt}
 }
 \frontmatter
+\input{chapters/00-front-matter.tex}
 \pdfbookmark[0]{Contents}{toc}
 \tableofcontents
 \clearpage

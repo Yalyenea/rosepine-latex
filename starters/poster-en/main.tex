@@ -2,6 +2,8 @@
 \newif\ifposterlandscape
 \posterlandscapetrue
 % Portrait: \posterlandscapefalse
+% Uncomment the next line for night mode.
+% \def\RosePineNight{}
 \input{preamble}
 
 \renewcommand{\PosterTitle}{Empirical Spectra and the Marchenko--Pastur Law}
@@ -91,7 +93,7 @@
           \draw[rpsubtle,line width=1pt] (\x,-0.04) -- (\x,0.04);
           \node[below,color=rpsubtle] at (\x,-0.07) {\lab};
         }
-        \path[fill=coveraccent!14,draw=none]
+        \path[fill=coveraccent!14!rppage,draw=none]
           (0.27,0) plot[domain=0.27:2.23,samples=80,smooth]
           (\x, {0.52*sqrt((2.25-\x)*(\x-0.25))/\x}) -- (2.23,0) -- cycle;
         \draw[coveraccent,line width=2.8pt,domain=0.27:2.23,samples=80,smooth]

@@ -5,6 +5,7 @@
 \newcommand{\ExerciseDue}{}
 
 \newcommand{\makeexerciseheader}{%
+  \thispagestyle{rpfirst}
   \begin{center}
     {\color{coveraccent}\rule{\textwidth}{1.5pt}}\\[0.85em]
     {\small\color{coveriris}\ExerciseCourse\par}
@@ -16,7 +17,7 @@
     {\normalsize\color{rpsubtle}\insertexerciseauthor\par}
     \ifx\ExerciseDue\empty\else
       \vspace{0.25em}
-      {\small\color{rpmuted}\ExerciseDue\par}
+      {\small\color{rpsubtle}\ExerciseDue\par}
     \fi
     \vspace{0.7em}
     {\color{coverpine}\rule{0.32\textwidth}{0.8pt}}\\[0.7em]
@@ -26,7 +27,7 @@
 \newcommand{\insertexercisetitle}{Title}
 \newcommand{\insertexerciseauthor}{Author}
 
-\newcommand{\points}[1]{\textcolor{rplove}{\small(#1)}}
+\newcommand{\points}[1]{\textcolor{linkcolor}{\small(#1)}}
 
 \newcounter{problem}
 \newenvironment{problem}[1][]{%

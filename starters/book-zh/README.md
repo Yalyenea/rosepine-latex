@@ -9,4 +9,4 @@ just build
 # PDF: build/main.pdf
 ```
 
-改 `main.tex` 里的封面字段，正文在 `manuscript/chapters/`。
+改 `manuscript/main.tex` 里的封面字段，正文在 `manuscript/chapters/`。

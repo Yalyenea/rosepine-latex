@@ -1,15 +1,18 @@
 \begin{problem}[10 分]
-  计算 $\sum_{k=1}^{n} k$，并简要说明。
+  求从 $1$ 到 $100$ 的所有正整数之和，写出配对过程。
 \end{problem}
 
 \begin{solution}
-  $\sum_{k=1}^{n} k = n(n+1)/2$。
+  把首尾两个数配成一对，共 $50$ 对，每对的和为 $101$。总和为 $50\times101=5050$。
 \end{solution}
 
 \begin{problem}[15 分]
-  证明：对任意 $a,b\in\mathbb{R}$，有 $(a+b)^2 = a^2+2ab+b^2$。
+  剧场第一排有 $12$ 个座位，往后每排比上一排多 $2$ 个。前 $10$ 排共有多少个座位？
 \end{problem}
 
 \begin{solution}
-  展开左边即可。不需要的解答可删掉 \texttt{solution} 环境。
+  第十排有 $12+9\times2=30$ 个座位。由等差数列求和公式，
+  \[
+    S_{10}=\frac{10(12+30)}{2}=210.
+  \]
 \end{solution}

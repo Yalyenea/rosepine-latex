@@ -2,7 +2,7 @@
 
 Rose Pine A0 English poster (`article` + pdfLaTeX).
 
-`main.tex` is a **filled demo** (wall-poster type size, three packed columns), not a stub. Replace the banner and the `posterbox` blocks.
+`main.tex` contains a three-column A0 example. Replace the banner and the `posterblock` blocks.
 
 ```bash
 just build
