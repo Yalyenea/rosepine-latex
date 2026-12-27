@@ -48,7 +48,7 @@ poster dest lang="zh":
 typst kind dest lang="":
   @bash {{scaffold}} {{quote(kind)}} {{quote(dest)}} {{quote(lang)}} typst
 
-# Render the LaTeX gallery or Typst slides into docs/previews/.
+# Render the LaTeX or Typst gallery into docs/previews/.
 previews engine="latex":
   @bash {{quote(scripts / "previews.sh")}} {{quote(engine)}}
 

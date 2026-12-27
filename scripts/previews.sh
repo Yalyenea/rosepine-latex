@@ -4,8 +4,7 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 engine=${1:-latex}
 case "$engine" in
-  latex) kinds=(book thesis paper slide notes handout exercises poster) ;;
-  typst) kinds=(slide) ;;
+  latex|typst) kinds=(book thesis paper slide notes handout exercises poster) ;;
   *) echo "Usage: just previews [latex|typst]" >&2; exit 1 ;;
 esac
 
@@ -38,9 +37,16 @@ render_latex() {
 }
 
 render_typst() {
-  typst compile --pages 4 --ppi 120 main.typ "$out/typst-slide-$lang.png"
-  sed 's/night: false/night: true/' main.typ > night.typ
-  typst compile --pages 4 --ppi 120 night.typ "$out/typst-slide-$lang-night.png"
+  local page=1 ppi=120
+  case "$kind" in
+    poster) ppi=36 ;;
+    slide) page=4 ;; # Show the equation and callouts.
+  esac
+  typst compile --pages "$page" --ppi "$ppi" main.typ "$out/typst-$kind-$lang.png"
+  if [[ "$kind" == slide ]]; then
+    sed 's/night: false/night: true/' main.typ > night.typ
+    typst compile --pages "$page" --ppi "$ppi" night.typ "$out/typst-slide-$lang-night.png"
+  fi
 }
 
 for lang in en zh; do
